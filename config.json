@@ -1,0 +1,5 @@
+{
+  "LISTEN_PORT": 8080,
+  "TARGET_BASE_URL": "https://api.moonshot.cn/v1",
+  "LOG_DIR": "./payload_logs"
+}
