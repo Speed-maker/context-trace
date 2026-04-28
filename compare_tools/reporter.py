@@ -4,7 +4,7 @@ import difflib
 from pathlib import Path
 
 from .extractor import extract_turn_summary
-from .models import MessageSummary, SessionPair, TurnFiles, TurnSummary
+from .models import MessageDiff, MessageSummary, SessionPair, TurnFiles, TurnSummary
 
 
 def _truncate(text: str, limit: int) -> str:
@@ -14,7 +14,9 @@ def _truncate(text: str, limit: int) -> str:
     return f"{compact[: limit - 3]}..."
 
 
-def _system_diff_snippets(native: str, lossless: str) -> tuple[list[str], list[str]]:
+def _system_diff_snippets(
+    native: str, lossless: str, *, limit: int
+) -> tuple[list[str], list[str]]:
     native_only: list[str] = []
     lossless_only: list[str] = []
     diff = difflib.ndiff(native.splitlines(), lossless.splitlines())
@@ -27,38 +29,83 @@ def _system_diff_snippets(native: str, lossless: str) -> tuple[list[str], list[s
             snippet = _truncate(line[2:], 180)
             if snippet:
                 lossless_only.append(snippet)
-        if len(native_only) >= 5 and len(lossless_only) >= 5:
+        if len(native_only) >= limit and len(lossless_only) >= limit:
             break
-    return native_only[:5], lossless_only[:5]
+    return native_only[:limit], lossless_only[:limit]
 
 
-def _message_diff_snippets(
+def _message_signature(message: MessageSummary) -> str:
+    prefix = _truncate(message.text, 80)
+    length_bucket = message.length // 20
+    return f"{message.role}|{length_bucket}|{prefix}"
+
+
+def align_messages(
     native_messages: list[MessageSummary], lossless_messages: list[MessageSummary]
-) -> list[str]:
-    snippets: list[str] = []
-    max_count = max(len(native_messages), len(lossless_messages))
-    for index in range(max_count):
-        native = native_messages[index] if index < len(native_messages) else None
-        lossless = lossless_messages[index] if index < len(lossless_messages) else None
-        if native is None and lossless is not None:
-            snippets.append(
-                f"新增 role={lossless.role}: `{_truncate(lossless.preview, 120)}`"
-            )
-        elif native is not None and lossless is None:
-            snippets.append(
-                f"删除 role={native.role}: `{_truncate(native.preview, 120)}`"
-            )
-        elif native and lossless:
-            if native.role != lossless.role or native.text != lossless.text:
-                snippets.append(
-                    "改写 "
-                    f"role {native.role}->{lossless.role}: "
-                    f"原生 `{_truncate(native.preview, 100)}` / "
-                    f"lossless `{_truncate(lossless.preview, 100)}`"
+) -> list[MessageDiff]:
+    matcher = difflib.SequenceMatcher(
+        a=[_message_signature(message) for message in native_messages],
+        b=[_message_signature(message) for message in lossless_messages],
+        autojunk=False,
+    )
+    aligned: list[MessageDiff] = []
+    for tag, i1, i2, j1, j2 in matcher.get_opcodes():
+        if tag == "equal":
+            continue
+        if tag == "delete":
+            for native in native_messages[i1:i2]:
+                aligned.append(MessageDiff(kind="delete", native=native))
+        elif tag == "insert":
+            for lossless in lossless_messages[j1:j2]:
+                aligned.append(MessageDiff(kind="insert", lossless=lossless))
+        elif tag == "replace":
+            native_slice = native_messages[i1:i2]
+            lossless_slice = lossless_messages[j1:j2]
+            overlap = min(len(native_slice), len(lossless_slice))
+            for index in range(overlap):
+                aligned.append(
+                    MessageDiff(
+                        kind="replace",
+                        native=native_slice[index],
+                        lossless=lossless_slice[index],
+                    )
                 )
-        if len(snippets) >= 8:
+            for native in native_slice[overlap:]:
+                aligned.append(MessageDiff(kind="delete", native=native))
+            for lossless in lossless_slice[overlap:]:
+                aligned.append(MessageDiff(kind="insert", lossless=lossless))
+    return aligned
+
+
+def _group_message_diffs(
+    native_messages: list[MessageSummary], lossless_messages: list[MessageSummary]
+) -> dict[str, list[MessageDiff]]:
+    diffs = align_messages(native_messages, lossless_messages)
+    grouped = {"insert": [], "delete": [], "replace": []}
+    for diff in diffs:
+        if diff.kind in grouped:
+            grouped[diff.kind].append(diff)
+    return grouped
+
+
+def diff_text_snippets(
+    native_text: str, lossless_text: str, *, limit: int
+) -> tuple[list[str], list[str]]:
+    native_only: list[str] = []
+    lossless_only: list[str] = []
+    diff = difflib.ndiff(native_text.splitlines(), lossless_text.splitlines())
+    for line in diff:
+        if line.startswith("- "):
+            snippet = _truncate(line[2:], 120)
+            if snippet:
+                native_only.append(snippet)
+        elif line.startswith("+ "):
+            snippet = _truncate(line[2:], 120)
+            if snippet:
+                lossless_only.append(snippet)
+        if len(native_only) >= limit and len(lossless_only) >= limit:
             break
-    return snippets
+    return native_only[:limit], lossless_only[:limit]
 
 
 def _summarize_changes(native: TurnSummary, lossless: TurnSummary) -> list[str]:
@@ -75,9 +122,7 @@ def _summarize_changes(native: TurnSummary, lossless: TurnSummary) -> list[str]:
         findings.append(f"lossless-claw 比原生少发送了 {abs(delta_messages)} 条 messages。")
 
     if native.tools_count != lossless.tools_count:
-        findings.append(
-            f"tools 数量从 {native.tools_count} 变为 {lossless.tools_count}。"
-        )
+        findings.append(f"tools 数量从 {native.tools_count} 变为 {lossless.tools_count}。")
 
     if native.tool_choice != lossless.tool_choice:
         findings.append(
@@ -115,20 +160,26 @@ def build_session_pair(compare_root: Path, session_name: str) -> SessionPair:
     )
 
 
-def render_session_report(compare_root: Path, session_name: str) -> str:
+def render_session_report(
+    compare_root: Path, session_name: str, *, verbose: bool = False
+) -> str:
     pair = build_session_pair(compare_root, session_name)
     turn_ids = sorted(set(pair.native_turns) & set(pair.lossless_turns))
     if not turn_ids:
         raise ValueError(f"No matching turns found for session: {session_name}")
+
+    system_limit = 8 if verbose else 5
+    message_limit = 10 if verbose else 5
+    replace_snippet_limit = 2 if verbose else 1
 
     lines = [f"# {session_name}", ""]
     for turn_id in turn_ids:
         native = extract_turn_summary(pair.native_turns[turn_id].request_path)
         lossless = extract_turn_summary(pair.lossless_turns[turn_id].request_path)
         native_only, lossless_only = _system_diff_snippets(
-            native.system_text, lossless.system_text
+            native.system_text, lossless.system_text, limit=system_limit
         )
-        message_snippets = _message_diff_snippets(native.messages, lossless.messages)
+        message_diffs = _group_message_diffs(native.messages, lossless.messages)
         findings = _summarize_changes(native, lossless)
 
         lines.extend(
@@ -155,11 +206,70 @@ def render_session_report(compare_root: Path, session_name: str) -> str:
         if not native_only and not lossless_only:
             lines.append("- 未发现明显 system 差异片段")
 
-        lines.extend(["", "### Messages 差异"])
-        if message_snippets:
-            lines.extend([f"- {snippet}" for snippet in message_snippets])
-        else:
+        inserts = message_diffs["insert"]
+        deletes = message_diffs["delete"]
+        replaces = message_diffs["replace"]
+
+        lines.extend(
+            [
+                "",
+                "### Messages 差异概览",
+                f"- 新增消息：{len(inserts)} 条",
+                f"- 删除消息：{len(deletes)} 条",
+                f"- 改写消息：{len(replaces)} 条",
+                "",
+                "### Messages 差异",
+            ]
+        )
+        if not inserts and not deletes and not replaces:
             lines.append("- 未发现明显 message 差异")
+        else:
+            if inserts:
+                lines.append("#### 新增消息")
+                for diff in inserts[:message_limit]:
+                    assert diff.lossless is not None
+                    lines.append(
+                        f"- role={diff.lossless.role}: `{_truncate(diff.lossless.preview, 120)}`"
+                    )
+                if len(inserts) > message_limit:
+                    lines.append(f"- 其余 {len(inserts) - message_limit} 条未展开")
+
+            if deletes:
+                lines.append("#### 删除消息")
+                for diff in deletes[:message_limit]:
+                    assert diff.native is not None
+                    lines.append(
+                        f"- role={diff.native.role}: `{_truncate(diff.native.preview, 120)}`"
+                    )
+                if len(deletes) > message_limit:
+                    lines.append(f"- 其余 {len(deletes) - message_limit} 条未展开")
+
+            if replaces:
+                lines.append("#### 改写消息")
+                for diff in replaces[:message_limit]:
+                    assert diff.native is not None and diff.lossless is not None
+                    native_fragments, lossless_fragments = diff_text_snippets(
+                        diff.native.text,
+                        diff.lossless.text,
+                        limit=replace_snippet_limit,
+                    )
+                    lines.append(f"- role={diff.native.role}->{diff.lossless.role}")
+                    if native_fragments:
+                        for fragment in native_fragments:
+                            lines.append(f"  - 原生特有: `{fragment}`")
+                    else:
+                        lines.append(
+                            f"  - 原生摘要: `{_truncate(diff.native.preview, 100)}`"
+                        )
+                    if lossless_fragments:
+                        for fragment in lossless_fragments:
+                            lines.append(f"  - lossless 新增: `{fragment}`")
+                    else:
+                        lines.append(
+                            f"  - lossless 摘要: `{_truncate(diff.lossless.preview, 100)}`"
+                        )
+                if len(replaces) > message_limit:
+                    lines.append(f"- 其余 {len(replaces) - message_limit} 条未展开")
 
         lines.extend(
             [
@@ -169,7 +279,11 @@ def render_session_report(compare_root: Path, session_name: str) -> str:
                 f"- token limit: {native.token_limit} -> {lossless.token_limit}",
             ]
         )
-        if native.model == lossless.model and native.stream == lossless.stream and native.token_limit == lossless.token_limit:
+        if (
+            native.model == lossless.model
+            and native.stream == lossless.stream
+            and native.token_limit == lossless.token_limit
+        ):
             lines.append("- 其他参数无明显变化")
 
         lines.extend(["", "### 结论"])
@@ -179,11 +293,13 @@ def render_session_report(compare_root: Path, session_name: str) -> str:
     return "\n".join(lines).rstrip() + "\n"
 
 
-def write_session_report(compare_root: Path, session_name: str) -> Path:
-    report_text = render_session_report(compare_root, session_name)
+def write_session_report(
+    compare_root: Path, session_name: str, *, verbose: bool = False
+) -> Path:
+    report_text = render_session_report(compare_root, session_name, verbose=verbose)
     report_dir = compare_root / "reports"
     report_dir.mkdir(parents=True, exist_ok=True)
-    report_path = report_dir / f"{session_name}.md"
+    suffix = ".verbose" if verbose else ""
+    report_path = report_dir / f"{session_name}{suffix}.md"
     report_path.write_text(report_text, encoding="utf-8")
     return report_path
-

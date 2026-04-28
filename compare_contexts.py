@@ -62,6 +62,11 @@ def build_parser() -> argparse.ArgumentParser:
     )
     report.add_argument("--session", required=True, help="Session name such as session-001")
     report.add_argument("--root", default=str(DEFAULT_COMPARE_ROOT))
+    report.add_argument(
+        "--verbose",
+        action="store_true",
+        help="Render a fuller report with more diff snippets.",
+    )
 
     init_cmd = subparsers.add_parser(
         "init", help="Create the default compare workspace layout."
@@ -136,7 +141,9 @@ def main() -> int:
 
     if args.command == "report":
         compare_root = Path(args.root)
-        report_path = write_session_report(compare_root, args.session)
+        report_path = write_session_report(
+            compare_root, args.session, verbose=args.verbose
+        )
         print(f"Generated report -> {report_path}")
         return 0
 

@@ -39,3 +39,9 @@ class SessionPair:
     native_turns: dict[str, TurnFiles]
     lossless_turns: dict[str, TurnFiles]
 
+
+@dataclass(slots=True)
+class MessageDiff:
+    kind: str
+    native: MessageSummary | None = None
+    lossless: MessageSummary | None = None
