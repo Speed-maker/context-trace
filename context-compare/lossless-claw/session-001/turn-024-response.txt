@@ -1,0 +1,28 @@
+{
+  "id": "439f8a11-b634-4d0d-a59b-e67261a194c8",
+  "object": "chat.completion",
+  "created": 1779853667,
+  "model": "deepseek-v4-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "不需要，有多种方式可以到。\n\n### 主要方式对比\n\n| 方式 | 时间 | 费用 | 体验 |\n|------|------|------|------|\n| **🚢 泰晤士河船（Uber Boat）** | 约 30-50 分钟（看从哪出发） | **£10-15**（用 Oyster/Contactless） | ✅ 推荐！能看两岸风景 |\n| **🚇 地铁+DLR** | 约 30-40 分钟 | **£5-7**（Oyster/Contactless） | 最简单直接 |\n| **🚂 火车** | 从 London Bridge 到 Greenwich 约 8 分钟 | **£4-5** | 出站后要走 15 分钟 |\n| **🚶 步行** | 从 Tower Bridge 沿河走约 40 分钟 | 免费 | 适合天气好 |\n\n### 🎯 推荐\n\n**去程坐船，回程坐DLR。** 这样：\n1. ✅ 泰晤士河上看到了大本钟、伦敦眼、塔桥 — 本身就是观光体验\n2. ✅ 下船就是格林尼治码头，走几步到天文台\n3. ✅ DLR 回程不堵车，还能坐车头看无人驾驶的风景\n\n在 **Westminster Pier / London Eye Pier / Tower Pier** 上船，刷 Oyster 或 Contactless 直接上。"
+      },
+      "finish_reason": "stop",
+      "logprobs": null
+    }
+  ],
+  "system_fingerprint": "fp_8b330d02d0_prod0820_fp8_kvcache_20260402",
+  "usage": {
+    "prompt_tokens": 25647,
+    "completion_tokens": 314,
+    "total_tokens": 25961,
+    "prompt_tokens_details": {
+      "cached_tokens": 25216
+    },
+    "prompt_cache_hit_tokens": 25216,
+    "prompt_cache_miss_tokens": 431
+  }
+}

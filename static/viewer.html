@@ -1,0 +1,704 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Context Compare Viewer</title>
+  <style>
+    :root {
+      --bg: #f5f7fb;
+      --panel: #ffffff;
+      --line: #d7deea;
+      --text: #172033;
+      --muted: #69758a;
+      --blue: #2563eb;
+      --blue-soft: #e8f0ff;
+      --green: #15803d;
+      --green-soft: #dcfce7;
+      --red: #b91c1c;
+      --red-soft: #fee2e2;
+      --yellow: #92400e;
+      --yellow-soft: #fef3c7;
+      --code: #101827;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Inter, "Segoe UI", system-ui, -apple-system, sans-serif;
+      font-size: 14px;
+    }
+
+    header {
+      height: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 20px;
+      border-bottom: 1px solid var(--line);
+      background: var(--panel);
+    }
+
+    h1, h2, h3 { margin: 0; }
+    h1 { font-size: 18px; }
+    h2 { font-size: 15px; }
+    h3 { font-size: 14px; }
+    button {
+      border: 1px solid var(--line);
+      background: var(--panel);
+      color: var(--text);
+      border-radius: 6px;
+      padding: 7px 10px;
+      cursor: pointer;
+    }
+    button:hover { border-color: var(--blue); color: var(--blue); }
+
+    .app {
+      height: calc(100vh - 56px);
+      display: grid;
+      grid-template-columns: 260px 320px minmax(0, 1fr);
+      gap: 1px;
+      background: var(--line);
+    }
+
+    .column, .main {
+      background: var(--bg);
+      min-height: 0;
+      overflow: auto;
+    }
+
+    .column-header {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      padding: 14px;
+      background: var(--panel);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .list { padding: 10px; display: grid; gap: 8px; }
+    .item {
+      width: 100%;
+      text-align: left;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 10px;
+    }
+    .item.active { border-color: var(--blue); box-shadow: 0 0 0 2px var(--blue-soft); }
+    .item-title { font-weight: 700; margin-bottom: 6px; }
+    .meta { color: var(--muted); font-size: 12px; line-height: 1.5; }
+    .preview { color: var(--text); font-size: 12px; line-height: 1.45; margin-top: 8px; }
+
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      border-radius: 999px;
+      padding: 2px 7px;
+      font-size: 11px;
+      background: #eef2f7;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .chip.ok { background: var(--green-soft); color: var(--green); }
+    .chip.warn { background: var(--yellow-soft); color: var(--yellow); }
+    .chip.bad { background: var(--red-soft); color: var(--red); }
+
+    .main { padding: 16px; }
+    .empty {
+      height: 100%;
+      display: grid;
+      place-items: center;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(150px, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .summary-card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 11px;
+      min-width: 0;
+    }
+    .summary-value { font-size: 20px; font-weight: 800; margin-top: 4px; }
+    .summary-line { color: var(--muted); font-size: 12px; margin-top: 5px; }
+    .metric-strip {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .metric {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--panel);
+      padding: 8px;
+      min-width: 0;
+    }
+    .metric.changed { border-color: #facc15; background: #fffbeb; }
+    .metric-key { color: var(--muted); font-size: 11px; font-weight: 700; }
+    .metric-value {
+      margin-top: 4px;
+      font-size: 12px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .compare-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 12px;
+    }
+
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      min-width: 0;
+      overflow: hidden;
+    }
+    .panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 11px 12px;
+      border-bottom: 1px solid var(--line);
+      background: #fbfcff;
+    }
+    .panel-body { padding: 12px; }
+    .qa-block + .qa-block { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); }
+    .label { color: var(--muted); font-size: 12px; font-weight: 700; margin-bottom: 6px; }
+    .text {
+      white-space: pre-wrap;
+      line-height: 1.55;
+      max-height: 260px;
+      overflow: auto;
+    }
+
+    details.workbench {
+      margin-top: 14px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    summary {
+      cursor: pointer;
+      padding: 12px 14px;
+      font-weight: 700;
+      background: #fbfcff;
+    }
+    .tabs {
+      display: flex;
+      gap: 6px;
+      padding: 10px 12px;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      background: #fbfcff;
+    }
+    .tab.active { background: var(--blue); border-color: var(--blue); color: white; }
+    .tab-content { padding: 12px; }
+    .tab-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .diff-list { display: grid; gap: 10px; }
+    .diff-card {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 10px;
+      background: white;
+    }
+    .diff-card.insert { border-color: #86efac; background: #f0fdf4; }
+    .diff-card.delete { border-color: #fca5a5; background: #fff1f2; }
+    .diff-card.replace { border-color: #facc15; background: #fffbeb; }
+    .diff-card.equal { background: #fbfcff; }
+
+    .message-row {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 88px 96px minmax(0, 1fr) 90px;
+      gap: 10px;
+      align-items: center;
+      text-align: left;
+      border-radius: 8px;
+    }
+    .message-row.active { outline: 2px solid var(--blue); }
+    .row-main { min-width: 0; }
+    .row-title { font-weight: 700; margin-bottom: 3px; }
+    .row-preview {
+      color: var(--muted);
+      font-size: 12px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .length-pair {
+      display: grid;
+      gap: 2px;
+      color: var(--muted);
+      font-size: 11px;
+      text-align: right;
+    }
+    .diff-detail {
+      margin-top: 10px;
+      border-top: 1px solid var(--line);
+      padding-top: 10px;
+    }
+    .inline-diff {
+      display: grid;
+      gap: 5px;
+      max-height: 360px;
+      overflow: auto;
+    }
+    .diff-line {
+      border-radius: 5px;
+      padding: 6px 8px;
+      white-space: pre-wrap;
+      line-height: 1.45;
+      font-family: Consolas, "Cascadia Mono", monospace;
+      font-size: 12px;
+    }
+    .diff-line.added { background: var(--green-soft); color: #14532d; }
+    .diff-line.removed { background: var(--red-soft); color: #7f1d1d; }
+
+    .tool-summary {
+      display: grid;
+      grid-template-columns: 90px minmax(0, 1fr) 120px;
+      gap: 10px;
+      align-items: center;
+    }
+    .tool-name { font-weight: 700; overflow-wrap: anywhere; }
+    .param-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .param-table th, .param-table td {
+      border-bottom: 1px solid var(--line);
+      padding: 9px 10px;
+      vertical-align: top;
+      text-align: left;
+    }
+    .param-table th {
+      background: #fbfcff;
+      color: var(--muted);
+      font-size: 12px;
+    }
+    .param-table tr.changed td { background: #fffbeb; }
+    .value-cell {
+      max-width: 360px;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      font-family: Consolas, "Cascadia Mono", monospace;
+      font-size: 12px;
+    }
+    .side-by-side {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 10px;
+      margin-top: 8px;
+    }
+    pre {
+      margin: 0;
+      padding: 10px;
+      background: var(--code);
+      color: #e5edf7;
+      border-radius: 6px;
+      overflow: auto;
+      max-height: 430px;
+      font-size: 12px;
+      line-height: 1.45;
+    }
+
+    @media (max-width: 1280px) {
+      .summary-grid { grid-template-columns: repeat(2, minmax(150px, 1fr)); }
+      .metric-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    @media (max-width: 1100px) {
+      .app { grid-template-columns: 220px minmax(0, 1fr); }
+      .turn-column { display: none; }
+      .compare-grid, .side-by-side { grid-template-columns: 1fr; }
+      .message-row { grid-template-columns: 74px 82px minmax(0, 1fr); }
+      .length-pair { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Context Compare Viewer</h1>
+      <div class="meta">OpenClaw Native vs lossless-claw · context-compare</div>
+    </div>
+    <button id="refresh">刷新</button>
+  </header>
+
+  <div class="app">
+    <aside class="column">
+      <div class="column-header">
+        <h2>Session</h2>
+        <div class="meta">按归档目录分组</div>
+      </div>
+      <div id="sessions" class="list"></div>
+    </aside>
+
+    <aside class="column turn-column">
+      <div class="column-header">
+        <h2>Turn</h2>
+        <div id="sessionMeta" class="meta">选择一个 session</div>
+      </div>
+      <div id="turns" class="list"></div>
+    </aside>
+
+    <main class="main">
+      <div id="content" class="empty">选择 session 和 turn 后查看一问一答与完整上下文差异</div>
+    </main>
+  </div>
+
+  <script>
+    const state = {
+      session: null,
+      turn: null,
+      sessions: [],
+      turns: [],
+      detail: null,
+      tab: "messages",
+      showAllMessages: false,
+      activeMessageIndex: 0,
+    };
+
+    const $ = (id) => document.getElementById(id);
+    const esc = (value) => String(value ?? "").replace(/[&<>"']/g, (c) => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+    }[c]));
+    const json = (value) => JSON.stringify(value ?? null, null, 2);
+    const compactValue = (value) => {
+      if (value === null || value === undefined) return "null";
+      if (typeof value === "string") return value || "\"\"";
+      if (typeof value === "number" || typeof value === "boolean") return String(value);
+      return json(value);
+    };
+    const kindLabel = (kind) => ({
+      insert: "lossless 新增",
+      delete: "native 特有",
+      replace: "内容改写",
+      equal: "相同",
+    }[kind] || kind);
+
+    async function fetchJson(url) {
+      const res = await fetch(url);
+      if (!res.ok) throw new Error(await res.text());
+      return res.json();
+    }
+
+    async function loadSessions() {
+      const data = await fetchJson("/viewer/api/sessions");
+      state.sessions = data.sessions;
+      renderSessions();
+      if (!state.session && state.sessions[0]) {
+        await selectSession(state.sessions[0].name);
+      }
+    }
+
+    async function selectSession(name) {
+      state.session = name;
+      state.turn = null;
+      state.detail = null;
+      renderSessions();
+      const data = await fetchJson(`/viewer/api/sessions/${encodeURIComponent(name)}`);
+      state.turns = data.turns;
+      $("sessionMeta").textContent = `${data.session.paired_turn_count} paired · native ${data.session.native_turn_count} · lossless ${data.session.lossless_turn_count}`;
+      renderTurns();
+      if (state.turns[0]) {
+        await selectTurn(state.turns[0].turn_id);
+      } else {
+        $("content").className = "empty";
+        $("content").textContent = "这个 session 还没有 turn";
+      }
+    }
+
+    async function selectTurn(turnId) {
+      state.turn = turnId;
+      state.tab = "messages";
+      state.showAllMessages = false;
+      state.activeMessageIndex = 0;
+      renderTurns();
+      state.detail = await fetchJson(`/viewer/api/sessions/${encodeURIComponent(state.session)}/turns/${encodeURIComponent(turnId)}`);
+      renderDetail();
+    }
+
+    function renderSessions() {
+      $("sessions").innerHTML = state.sessions.map((s) => {
+        const complete = s.missing_native_turns.length === 0 && s.missing_lossless_turns.length === 0 && s.paired_turn_count > 0;
+        return `<button class="item ${state.session === s.name ? "active" : ""}" onclick="selectSession('${esc(s.name)}')">
+          <div class="item-title">${esc(s.name)}</div>
+          <div class="meta">native ${s.native_turn_count} · lossless ${s.lossless_turn_count} · paired ${s.paired_turn_count}</div>
+          <div class="chips">
+            <span class="chip ${complete ? "ok" : "warn"}">${complete ? "paired" : "partial"}</span>
+            ${s.missing_native_turns.length ? `<span class="chip bad">missing native ${s.missing_native_turns.length}</span>` : ""}
+            ${s.missing_lossless_turns.length ? `<span class="chip bad">missing lossless ${s.missing_lossless_turns.length}</span>` : ""}
+          </div>
+        </button>`;
+      }).join("") || `<div class="meta">没有找到 context-compare session</div>`;
+    }
+
+    function renderTurns() {
+      $("turns").innerHTML = state.turns.map((t) => `<button class="item ${state.turn === t.turn_id ? "active" : ""}" onclick="selectTurn('${esc(t.turn_id)}')">
+        <div class="item-title">${esc(t.turn_id)}</div>
+        <div class="chips">
+          <span class="chip ${t.paired ? "ok" : "bad"}">${t.paired ? "paired" : "missing side"}</span>
+          <span class="chip">M ${t.message_diff_count}</span>
+          <span class="chip">T ${t.tool_diff_count}</span>
+          <span class="chip">P ${t.param_diff_count}</span>
+        </div>
+        <div class="preview">${esc(t.last_user_preview || "No user message")}</div>
+      </button>`).join("");
+    }
+
+    function renderDetail() {
+      const d = state.detail;
+      $("content").className = "";
+      $("content").innerHTML = `
+        <div class="toolbar">
+          <div>
+            <h2>${esc(d.session)} / ${esc(d.turn_id)}</h2>
+            <div class="meta">默认展示当前单轮 turn 的一问一答，差异工作台默认只展示变化项</div>
+          </div>
+          <div class="chips">
+            <span class="chip">messages ${d.message_diffs.length}</span>
+            <span class="chip">tools ${d.tool_diffs.length}</span>
+            <span class="chip">params ${d.param_diffs.length}</span>
+          </div>
+        </div>
+        ${renderSummary()}
+        <div class="compare-grid">
+          ${sidePanel("OpenClaw Native", d.native_detail)}
+          ${sidePanel("lossless-claw", d.lossless_detail)}
+        </div>
+        <details class="workbench" open>
+          <summary>差异工作台</summary>
+          <div class="tabs">
+            ${tabButton("messages", "Messages")}
+            ${tabButton("tools", "Tools")}
+            ${tabButton("params", "Params")}
+            ${tabButton("raw", "Raw JSON")}
+          </div>
+          <div class="tab-content">${tabContent()}</div>
+        </details>`;
+    }
+
+    function renderSummary() {
+      const s = state.detail.diff_summary || {};
+      const m = s.messages || {};
+      const t = s.tools || {};
+      const p = s.params || {};
+      return `
+        <section class="summary-grid">
+          ${summaryCard("Messages", m.total || 0, `新增 ${m.insert || 0} · 删除 ${m.delete || 0} · 改写 ${m.replace || 0}`, (m.total || 0) ? "warn" : "ok")}
+          ${summaryCard("Tools", t.total || 0, `新增 ${t.insert || 0} · 删除 ${t.delete || 0} · 改写 ${t.replace || 0}`, (t.total || 0) ? "warn" : "ok")}
+          ${summaryCard("Params", p.total || 0, "关键请求/响应参数变化", (p.total || 0) ? "warn" : "ok")}
+          ${summaryCard("Context Size", `${m.native_count || 0} -> ${m.lossless_count || 0}`, `tools ${t.native_count || 0} -> ${t.lossless_count || 0}`, (m.native_count !== m.lossless_count || t.native_count !== t.lossless_count) ? "warn" : "ok")}
+        </section>
+        <section class="metric-strip">
+          ${(s.key_metrics || []).map((item) => `<div class="metric ${item.changed ? "changed" : ""}" title="${esc(compactValue(item.native))} -> ${esc(compactValue(item.lossless))}">
+            <div class="metric-key">${esc(item.key)}</div>
+            <div class="metric-value">${esc(compactValue(item.native))}</div>
+            <div class="metric-value">${esc(compactValue(item.lossless))}</div>
+          </div>`).join("")}
+        </section>`;
+    }
+
+    function summaryCard(title, value, line, tone) {
+      return `<div class="summary-card">
+        <div class="chips"><span class="chip ${tone === "ok" ? "ok" : "warn"}">${esc(title)}</span></div>
+        <div class="summary-value">${esc(value)}</div>
+        <div class="summary-line">${esc(line)}</div>
+      </div>`;
+    }
+
+    function sidePanel(title, detail) {
+      if (!detail) {
+        return `<section class="panel"><div class="panel-head"><h3>${esc(title)}</h3><span class="chip bad">missing</span></div><div class="panel-body meta">缺少这一侧归档</div></section>`;
+      }
+      return `<section class="panel">
+        <div class="panel-head">
+          <h3>${esc(title)}</h3>
+          <span class="chip">${esc(detail.params.model || "unknown model")}</span>
+        </div>
+        <div class="panel-body">
+          <div class="qa-block">
+            <div class="label">User</div>
+            <div class="text">${esc(detail.qa.user || "")}</div>
+          </div>
+          <div class="qa-block">
+            <div class="label">Assistant</div>
+            <div class="text">${esc(detail.qa.assistant || "")}</div>
+          </div>
+        </div>
+      </section>`;
+    }
+
+    function tabButton(id, label) {
+      return `<button class="tab ${state.tab === id ? "active" : ""}" onclick="state.tab='${id}'; renderDetail();">${label}</button>`;
+    }
+
+    function tabContent() {
+      if (state.tab === "messages") return renderMessageWorkbench();
+      if (state.tab === "tools") return renderToolDiffs();
+      if (state.tab === "params") return renderParamDiffs();
+      return renderRaw();
+    }
+
+    function renderMessageWorkbench() {
+      const rows = state.detail.message_rows || state.detail.message_diffs || [];
+      const visibleRows = state.showAllMessages ? rows : rows.filter((row) => row.kind !== "equal");
+      const activeRow = visibleRows[state.activeMessageIndex] || visibleRows[0];
+      if (!visibleRows.length) {
+        return `<div class="tab-head"><div class="meta">Messages 没有发现上下文差异</div>${messageToggle(rows.length)}</div>`;
+      }
+      return `<div class="tab-head">
+        <div>
+          <h3>上下文地图</h3>
+          <div class="meta">${state.showAllMessages ? "显示全部 message" : "只显示有差异的 message"}</div>
+        </div>
+        ${messageToggle(rows.length)}
+      </div>
+      <div class="diff-list">
+        ${visibleRows.map((row, index) => messageRow(row, index)).join("")}
+      </div>
+      ${activeRow ? renderMessageDetail(activeRow) : ""}`;
+    }
+
+    function messageToggle(total) {
+      return `<button onclick="state.showAllMessages=!state.showAllMessages; state.activeMessageIndex=0; renderDetail();">${state.showAllMessages ? "只看差异" : `显示全部 ${total}`}</button>`;
+    }
+
+    function messageRow(row, index) {
+      const native = row.native || {};
+      const lossless = row.lossless || {};
+      const role = row.role || native.role || lossless.role || "unknown";
+      const nativeIndex = native.index ?? "-";
+      const losslessIndex = lossless.index ?? "-";
+      const preview = lossless.preview || native.preview || "";
+      return `<button class="diff-card message-row ${row.kind} ${state.activeMessageIndex === index ? "active" : ""}" onclick="state.activeMessageIndex=${index}; renderDetail();">
+        <span class="chip ${kindTone(row.kind)}">${kindLabel(row.kind)}</span>
+        <div class="meta">#${esc(nativeIndex)} -> #${esc(losslessIndex)} · ${esc(role)}</div>
+        <div class="row-main">
+          <div class="row-title">${esc(role)}</div>
+          <div class="row-preview">${esc(preview)}</div>
+        </div>
+        <div class="length-pair">
+          <span>native ${native.length ?? 0}</span>
+          <span>lossless ${lossless.length ?? 0}</span>
+        </div>
+      </button>`;
+    }
+
+    function renderMessageDetail(row) {
+      const textDiff = row.text_diff || [];
+      const nativeText = (row.native || {}).content || "";
+      const losslessText = (row.lossless || {}).content || "";
+      return `<section class="diff-detail">
+        <div class="tab-head">
+          <div>
+            <h3>${esc(kindLabel(row.kind))} · ${esc(row.role || "")}</h3>
+            <div class="meta">红色为 native 特有，绿色为 lossless 新增</div>
+          </div>
+        </div>
+        ${textDiff.length ? `<div class="inline-diff">${textDiff.map((line) => `<div class="diff-line ${line.kind}">${line.kind === "added" ? "+ " : "- "}${esc(line.text)}</div>`).join("")}</div>` : ""}
+        ${!textDiff.length ? `<div class="side-by-side"><pre>${esc(nativeText)}</pre><pre>${esc(losslessText)}</pre></div>` : ""}
+      </section>`;
+    }
+
+    function renderToolDiffs() {
+      const diffs = state.detail.tool_diffs;
+      if (!diffs.length) return `<div class="meta">Tools 没有发现差异</div>`;
+      return `<div class="diff-list">${diffs.map((d) => `<details class="diff-card ${d.kind}" open>
+        <summary>
+          <div class="tool-summary">
+            <span class="chip ${kindTone(d.kind)}">${kindLabel(d.kind)}</span>
+            <span class="tool-name">${esc(d.name)}</span>
+            <span class="meta">展开看 JSON</span>
+          </div>
+        </summary>
+        <div class="side-by-side">
+          <pre>${esc(json(d.native))}</pre>
+          <pre>${esc(json(d.lossless))}</pre>
+        </div>
+      </details>`).join("")}</div>`;
+    }
+
+    function renderParamDiffs() {
+      const diffs = state.detail.param_diffs;
+      const summaryMetrics = ((state.detail.diff_summary || {}).key_metrics || []).map((item) => ({
+        key: item.key,
+        native: item.native,
+        lossless: item.lossless,
+        changed: item.changed,
+      }));
+      const extraRows = diffs
+        .filter((diff) => !summaryMetrics.some((item) => item.key === diff.key))
+        .map((diff) => ({ ...diff, changed: true }));
+      const rows = [...summaryMetrics, ...extraRows];
+      if (!rows.length) return `<div class="meta">Params 没有发现差异</div>`;
+      return `<table class="param-table">
+        <thead><tr><th>参数</th><th>OpenClaw Native</th><th>lossless-claw</th><th>状态</th></tr></thead>
+        <tbody>${rows.map((row) => `<tr class="${row.changed ? "changed" : ""}">
+          <td><strong>${esc(row.key)}</strong></td>
+          <td class="value-cell">${esc(compactValue(row.native))}</td>
+          <td class="value-cell">${esc(compactValue(row.lossless))}</td>
+          <td><span class="chip ${row.changed ? "warn" : "ok"}">${row.changed ? "changed" : "same"}</span></td>
+        </tr>`).join("")}</tbody>
+      </table>`;
+    }
+
+    function renderRaw() {
+      return `<div class="side-by-side">
+        <pre>${esc(json(state.detail.raw.native))}</pre>
+        <pre>${esc(json(state.detail.raw.lossless))}</pre>
+      </div>`;
+    }
+
+    function kindTone(kind) {
+      if (kind === "insert") return "ok";
+      if (kind === "delete") return "bad";
+      if (kind === "replace") return "warn";
+      return "";
+    }
+
+    $("refresh").addEventListener("click", () => loadSessions().catch(showError));
+    function showError(err) {
+      $("content").className = "empty";
+      $("content").textContent = `加载失败: ${err.message}`;
+    }
+
+    loadSessions().catch(showError);
+  </script>
+</body>
+</html>

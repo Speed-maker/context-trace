@@ -1,0 +1,28 @@
+{
+  "id": "b41994cc-a278-4944-b031-99d37fa235af",
+  "object": "chat.completion",
+  "created": 1779853916,
+  "model": "deepseek-v4-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "**Wasabi 更快，Pret 更稳。** 说具体点：\n\n### ⚡ 速度对比\n\n| | Wasabi 🥇 | Pret |\n|--|----------|------|\n| **排队速度** | ✅ **更快** — 流水线式，拿了就走 | ❌ 慢一点 — 要现点三明治或热食 |\n| **出餐时间** | 30 秒 — 便当/寿司都做好的 | 1-2 分钟 — 三明治要夹，汤要盛 |\n| **不用等加热** | ✅ 冷食买了就走 | 看运气，热食要排队等微波炉 |\n\n### 🍱 吃的内容\n\n| | Wasabi | Pret |\n|--|-------|------|\n| **主打** | 日式便当/寿司/咖喱饭 | 三明治/沙拉/汤/卷 |\n| **分量** | **够**，一个便当约 400-600 卡 | 中规中矩，三明治稍微偏小 |\n| **冷食/热食** | 都有（咖喱饭是热的） | 都有（汤是热的） |\n| **口味** | 酱油味重一点，偏亚洲口味 | 偏英式健康风 |\n\n### 🏆 结论\n\n**如果你就是纯填饱肚子回去开会** → **Wasabi**。拿个便当或咖喱饭，30 秒结账走人，不纠结。\n\n**如果你下午要连着开会，不想吃冷的** → **Wasabi 的咖喱饭**（热的，好吃又顶饱）。\n\n**如果你午餐想吃清淡健康的** → **Pret**。沙拉和三明治比 Wasabi 丰富。"
+      },
+      "finish_reason": "stop",
+      "logprobs": null
+    }
+  ],
+  "system_fingerprint": "fp_8b330d02d0_prod0820_fp8_kvcache_20260402",
+  "usage": {
+    "prompt_tokens": 28778,
+    "completion_tokens": 370,
+    "total_tokens": 29148,
+    "prompt_tokens_details": {
+      "cached_tokens": 28032
+    },
+    "prompt_cache_hit_tokens": 28032,
+    "prompt_cache_miss_tokens": 746
+  }
+}

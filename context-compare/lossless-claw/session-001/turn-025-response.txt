@@ -1,0 +1,28 @@
+{
+  "id": "21c8ac47-58f1-4877-ac6f-06a43dcf7233",
+  "object": "chat.completion",
+  "created": 1779853737,
+  "model": "deepseek-v4-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "**可以，而且很方便。**\n\n从 **Westminster Pier** 坐 **Uber Boat by Thames Clippers**（就是你说的 Thames Clippers，现在改名叫 Uber Boat 了，但大家还是叫 Thames Clippers）去格林尼治：\n\n### 路线信息\n\n| 项目 | 说明 |\n|------|------|\n| **船名** | RB1 或 RB2 线（两条都到 Greenwich） |\n| **方向** | 往东开（Eastbound） |\n| **航程** | 约 **20-25 分钟** |\n| **下船站** | **Greenwich Pier** |\n| **费用** | **£10-12**（刷 Contactless/Oyster，自动计算） |\n| **班次** | 每 15-20 分钟一班 |\n| **下船后到天文台** | 从码头步行上山 **约 15-20 分钟**（上坡有点累） |\n\n### 💡 小建议\n\n买票直接 **刷 Contactless 银行卡或 Apple Pay** 上船闸就行，不用买纸质票，自动按里程扣费，比单票价便宜。\n\n到了 Greenwich Pier，如果不想爬上坡去天文台，可以从码头坐 **公交 188/286** 上去，或者腿着爬 — 那个坡就是 **格林尼治公园的大草坪坡**，不算太陡，走走也挺有感觉的。到了山顶你就能看到 **本初子午线** 🌍"
+      },
+      "finish_reason": "stop",
+      "logprobs": null
+    }
+  ],
+  "system_fingerprint": "fp_8b330d02d0_prod0820_fp8_kvcache_20260402",
+  "usage": {
+    "prompt_tokens": 26097,
+    "completion_tokens": 311,
+    "total_tokens": 26408,
+    "prompt_tokens_details": {
+      "cached_tokens": 25600
+    },
+    "prompt_cache_hit_tokens": 25600,
+    "prompt_cache_miss_tokens": 497
+  }
+}

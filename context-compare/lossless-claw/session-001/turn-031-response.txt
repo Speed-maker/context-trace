@@ -1,0 +1,28 @@
+{
+  "id": "981dea1a-e68c-45ef-953a-af0c0c326cbe",
+  "object": "chat.completion",
+  "created": 1779853940,
+  "model": "deepseek-v4-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "这个有点因人而异，但说几个伦敦公认好的，分几类：\n\n### 🏆 公认经典\n\n| 店 | 位置 | 特色 |\n|----|------|------|\n| **Poppie's Fish & Chips** | Spitalfields / Camden / Soho等地有多家 | 最受好评的老牌连锁，面糊酥脆，鱼肉新鲜，价格合理（£10-13） |\n| **The Golden Hind** | Marylebone | 1931年开的老店，伦敦最传统的炸鱼薯条店之一 |\n| **Masters Superfish** | Waterloo / Holborn | 连续多年获奖，面糊薄脆，离泰晤士河景点不远 |\n| **Fryer's Delight** | Holborn | 胡同里的小店，几十年没变过的传统做法 |\n\n### 💡 游客友好选择\n\n- **Poppie's** — 分店多、环境好、量足，第一次吃选它不会出错\n- **Masters Superfish** — 在 Waterloo，离伦敦眼走路 10 分钟，逛完顺路吃\n\n### 🐟 点餐小贴士\n\n| 项目 | 说明 |\n|------|------|\n| **鱼种类** | 传统是 **Cod（鳕鱼）**或 **Haddock（黑线鳕）** |\n| **配什么** | 标配：**厚切薯条 + 豌豆泥（Mushy Peas）** |\n| **加什么** | 撒盐和醋（ malt vinegar），英国人就这么吃 |\n| **酱** | 番茄酱（Ketchup）或 Tartare Sauce |\n| **价格** | 伦敦一般 **£10-15** 一份 |\n\n**第一次去伦敦的话 → Poppie's**，好找、正宗、不会踩雷，坐在店里吃比外带好吃很多，面糊刚出锅是脆的 🐟🍟"
+      },
+      "finish_reason": "stop",
+      "logprobs": null
+    }
+  ],
+  "system_fingerprint": "fp_8b330d02d0_prod0820_fp8_kvcache_20260402",
+  "usage": {
+    "prompt_tokens": 29235,
+    "completion_tokens": 413,
+    "total_tokens": 29648,
+    "prompt_tokens_details": {
+      "cached_tokens": 27904
+    },
+    "prompt_cache_hit_tokens": 27904,
+    "prompt_cache_miss_tokens": 1331
+  }
+}

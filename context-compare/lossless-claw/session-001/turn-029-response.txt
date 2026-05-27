@@ -1,0 +1,28 @@
+{
+  "id": "c669446d-0b3a-4069-b411-459bdfb18fd2",
+  "object": "chat.completion",
+  "created": 1779853856,
+  "model": "deepseek-v4-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "行，那就不硬扒了，根据以前去过的实际情况说吧：\n\nCabot Place 是金丝雀码头几个购物中心之一，跟 Jubilee Place 和 Canada Place 连在一起的。\n\n**Cabot Place 里面及附近有这些平价简餐：**\n\n| 店 | 人均 | 类型 |\n|-----|------|------|\n| **Pret A Manger** | £8-10 | 三明治/沙拉/卷 |\n| **Wasabi** | £7-12 | 寿司/日式便当/热食 |\n| **Eat** | £8-11 | 现做三明治/汤/热食 |\n| **Itsu** | £7-11 | 寿司/粉面/日式简餐 |\n| **Coco Di Mama** | £7-10 | 意粉/沙拉 |\n| **Leon** | £8-12 | 健康简餐/碗/卷（在隔壁 Canada Place） |\n\n这些都是工作日的标配，**£7-12 吃饱没问题**。如果你想坐下来慢慢吃，Cabot Place 里也有像 **Zizzi**（意大利菜，午餐套餐 £10-15）、**Pizza Express**（午餐套餐 £10-14）这类的中档选择。\n\n**高峰期提醒：** 中午 12:30–13:30 Pret 和 Wasabi 队伍很长，建议 **12 点前或 1 点半后** 去买会快很多。"
+      },
+      "finish_reason": "stop",
+      "logprobs": null
+    }
+  ],
+  "system_fingerprint": "fp_8b330d02d0_prod0820_fp8_kvcache_20260402",
+  "usage": {
+    "prompt_tokens": 28111,
+    "completion_tokens": 310,
+    "total_tokens": 28421,
+    "prompt_tokens_details": {
+      "cached_tokens": 28032
+    },
+    "prompt_cache_hit_tokens": 28032,
+    "prompt_cache_miss_tokens": 79
+  }
+}

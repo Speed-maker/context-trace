@@ -1,0 +1,28 @@
+{
+  "id": "11cfe0b2-6bd2-4321-8c9c-5ac212a38666",
+  "object": "chat.completion",
+  "created": 1779864014,
+  "model": "deepseek-v4-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "**Heathrow Express：**\n- 现场/机器买：£37（单程）\n- 提前官网买：£25-28 左右\n- 往返票：提前买约 £37\n\n**Elizabeth Line：**\n- Padidngton 到 Heathrow：£12.80 左右\n- 刷 Contactless 银行卡或 Oyster Card 自动扣除，比买单程票便宜\n\n**差价大概 £12-24，** 你心里有数了。公司报销就快线，自费就Elizabeth Line，没什么好纠结的 🙂"
+      },
+      "finish_reason": "stop",
+      "logprobs": null
+    }
+  ],
+  "system_fingerprint": "fp_8b330d02d0_prod0820_fp8_kvcache_20260402",
+  "usage": {
+    "prompt_tokens": 22877,
+    "completion_tokens": 119,
+    "total_tokens": 22996,
+    "prompt_tokens_details": {
+      "cached_tokens": 22784
+    },
+    "prompt_cache_hit_tokens": 22784,
+    "prompt_cache_miss_tokens": 93
+  }
+}

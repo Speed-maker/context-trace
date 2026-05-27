@@ -1,59 +1,28 @@
---- Response Stream for 20260427_214505_bb0450b1 ---
-data: {"id":"fc49ba80-6d85-4839-aa2d-a92b61e3267f","object":"chat.completion.chunk","created":1777297506,"model":"deepseek-v4-flash","system_fingerprint":"fp_058df29938_prod0820_fp8_kvcache_20260402","choices":[{"index":0,"delta":{"role":"assistant","content":""},"logprobs":null,"finish_reason":null}]}
-
-data: {"id":"fc49ba80-6d85-4839-aa2d-a92b61e3267f","object":"chat.completion.chunk","created":1777297506,"model":"deepseek-v4-flash","system_fingerprint":"fp_058df29938_prod0820_fp8_kvcache_20260402","choices":[{"index":0,"delta":{"tool_calls":[{"index":0,"id":"call_00_GAq7ItKVAUiGIcEjiiiodpr1","type":"function","function":{"name":"web_fetch","arguments":""}}]},"logprobs":null,"finish_reason":null}]}
-
-data: {"id":"fc49ba80-6d85-4839-aa2d-a92b61e3267f","object":"chat.completion.chunk","created":1777297506,"model":"deepseek-v4-flash","system_fingerprint":"fp_058df29938_prod0820_fp8_kvcache_20260402","choices":[{"index":0,"delta":{"tool_calls":[{"index":0,"function":{"arguments":"{"}}]},"logprobs":null,"finish_reason":null}]}
-
-data: {"id":"fc49ba80-6d85-4839-aa2d-a92b61e3267f","object":"chat.completion.chunk","created":1777297506,"model":"deepseek-v4-flash","system_fingerprint":"fp_058df29938_prod0820_fp8_kvcache_20260402","choices":[{"index":0,"delta":{"tool_calls":[{"index":0,"function":{"arguments":"\""}}]},"logprobs":null,"finish_reason":null}]}
-
-data: {"id":"fc49ba80-6d85-4839-aa2d-a92b61e3267f","object":"chat.completion.chunk","created":1777297506,"model":"deepseek-v4-flash","system_fingerprint":"fp_058df29938_prod0820_fp8_kvcache_20260402","choices":[{"index":0,"delta":{"tool_calls":[{"index":0,"function":{"arguments":"url"}}]},"logprobs":null,"finish_reason":null}]}
-
-data: {"id":"fc49ba80-6d85-4839-aa2d-a92b61e3267f","object":"chat.completion.chunk","created":1777297506,"model":"deepseek-v4-flash","system_fingerprint":"fp_058df29938_prod0820_fp8_kvcache_20260402","choices":[{"index":0,"delta":{"tool_calls":[{"index":0,"function":{"arguments":"\""}}]},"logprobs":null,"finish_reason":null}]}
-
-data: {"id":"fc49ba80-6d85-4839-aa2d-a92b61e3267f","object":"chat.completion.chunk","created":1777297506,"model":"deepseek-v4-flash","system_fingerprint":"fp_058df29938_prod0820_fp8_kvcache_20260402","choices":[{"index":0,"delta":{"tool_calls":[{"index":0,"function":{"arguments":": "}}]},"logprobs":null,"finish_reason":null}]}
-
-data: {"id":"fc49ba80-6d85-4839-aa2d-a92b61e3267f","object":"chat.completion.chunk","created":1777297506,"model":"deepseek-v4-flash","system_fingerprint":"fp_058df29938_prod0820_fp8_kvcache_20260402","choices":[{"index":0,"delta":{"tool_calls":[{"index":0,"function":{"arguments":"\""}}]},"logprobs":null,"finish_reason":null}]}
-
-data: {"id":"fc49ba80-6d85-4839-aa2d-a92b61e3267f","object":"chat.completion.chunk","created":1777297506,"model":"deepseek-v4-flash","system_fingerprint":"fp_058df29938_prod0820_fp8_kvcache_20260402","choices":[{"index":0,"delta":{"tool_calls":[{"index":0,"function":{"arguments":"https"}}]},"logprobs":null,"finish_reason":null}]}
-
-data: {"id":"fc49ba80-6d85-4839-aa2d-a92b61e3267f","object":"chat.completion.chunk","created":1777297506,"model":"deepseek-v4-flash","system_fingerprint":"fp_058df29938_prod0820_fp8_kvcache_20260402","choices":[{"index":0,"delta":{"tool_calls":[{"index":0,"function":{"arguments":"://"}}]},"logprobs":null,"finish_reason":null}]}
-
-data: {"id":"fc49ba80-6d85-4839-aa2d-a92b61e3267f","object":"chat.completion.chunk","created":1777297506,"model":"deepseek-v4-flash","system_fingerprint":"fp_058df29938_prod0820_fp8_kvcache_20260402","choices":[{"index":0,"delta":{"tool_calls":[{"index":0,"function":{"arguments":"w"}}]},"logprobs":null,"finish_reason":null}]}
-
-data: {"id":"fc49ba80-6d85-4839-aa2d-a92b61e3267f","object":"chat.completion.chunk","created":1777297506,"model":"deepseek-v4-flash","system_fingerprint":"fp_058df29938_prod0820_fp8_kvcache_20260402","choices":[{"index":0,"delta":{"tool_calls":[{"index":0,"function":{"arguments":"tt"}}]},"logprobs":null,"finish_reason":null}]}
-
-data: {"id":"fc49ba80-6d85-4839-aa2d-a92b61e3267f","object":"chat.completion.chunk","created":1777297506,"model":"deepseek-v4-flash","system_fingerprint":"fp_058df29938_prod0820_fp8_kvcache_20260402","choices":[{"index":0,"delta":{"tool_calls":[{"index":0,"function":{"arguments":"r"}}]},"logprobs":null,"finish_reason":null}]}
-
-data: {"id":"fc49ba80-6d85-4839-aa2d-a92b61e3267f","object":"chat.completion.chunk","created":1777297506,"model":"deepseek-v4-flash","system_fingerprint":"fp_058df29938_prod0820_fp8_kvcache_20260402","choices":[{"index":0,"delta":{"tool_calls":[{"index":0,"function":{"arguments":".in"}}]},"logprobs":null,"finish_reason":null}]}
-
-data: {"id":"fc49ba80-6d85-4839-aa2d-a92b61e3267f","object":"chat.completion.chunk","created":1777297506,"model":"deepseek-v4-flash","system_fingerprint":"fp_058df29938_prod0820_fp8_kvcache_20260402","choices":[{"index":0,"delta":{"tool_calls":[{"index":0,"function":{"arguments":"/H"}}]},"logprobs":null,"finish_reason":null}]}
-
-data: {"id":"fc49ba80-6d85-4839-aa2d-a92b61e3267f","object":"chat.completion.chunk","created":1777297506,"model":"deepseek-v4-flash","system_fingerprint":"fp_058df29938_prod0820_fp8_kvcache_20260402","choices":[{"index":0,"delta":{"tool_calls":[{"index":0,"function":{"arguments":"ang"}}]},"logprobs":null,"finish_reason":null}]}
-
-data: {"id":"fc49ba80-6d85-4839-aa2d-a92b61e3267f","object":"chat.completion.chunk","created":1777297506,"model":"deepseek-v4-flash","system_fingerprint":"fp_058df29938_prod0820_fp8_kvcache_20260402","choices":[{"index":0,"delta":{"tool_calls":[{"index":0,"function":{"arguments":"zhou"}}]},"logprobs":null,"finish_reason":null}]}
-
-data: {"id":"fc49ba80-6d85-4839-aa2d-a92b61e3267f","object":"chat.completion.chunk","created":1777297506,"model":"deepseek-v4-flash","system_fingerprint":"fp_058df29938_prod0820_fp8_kvcache_20260402","choices":[{"index":0,"delta":{"tool_calls":[{"index":0,"function":{"arguments":"?"}}]},"logprobs":null,"finish_reason":null}]}
-
-data: {"id":"fc49ba80-6d85-4839-aa2d-a92b61e3267f","object":"chat.completion.chunk","created":1777297506,"model":"deepseek-v4-flash","system_fingerprint":"fp_058df29938_prod0820_fp8_kvcache_20260402","choices":[{"index":0,"delta":{"tool_calls":[{"index":0,"function":{"arguments":"format"}}]},"logprobs":null,"finish_reason":null}]}
-
-data: {"id":"fc49ba80-6d85-4839-aa2d-a92b61e3267f","object":"chat.completion.chunk","created":1777297506,"model":"deepseek-v4-flash","system_fingerprint":"fp_058df29938_prod0820_fp8_kvcache_20260402","choices":[{"index":0,"delta":{"tool_calls":[{"index":0,"function":{"arguments":"="}}]},"logprobs":null,"finish_reason":null}]}
-
-data: {"id":"fc49ba80-6d85-4839-aa2d-a92b61e3267f","object":"chat.completion.chunk","created":1777297506,"model":"deepseek-v4-flash","system_fingerprint":"fp_058df29938_prod0820_fp8_kvcache_20260402","choices":[{"index":0,"delta":{"tool_calls":[{"index":0,"function":{"arguments":"3"}}]},"logprobs":null,"finish_reason":null}]}
-
-data: {"id":"fc49ba80-6d85-4839-aa2d-a92b61e3267f","object":"chat.completion.chunk","created":1777297506,"model":"deepseek-v4-flash","system_fingerprint":"fp_058df29938_prod0820_fp8_kvcache_20260402","choices":[{"index":0,"delta":{"tool_calls":[{"index":0,"function":{"arguments":"&"}}]},"logprobs":null,"finish_reason":null}]}
-
-data: {"id":"fc49ba80-6d85-4839-aa2d-a92b61e3267f","object":"chat.completion.chunk","created":1777297506,"model":"deepseek-v4-flash","system_fingerprint":"fp_058df29938_prod0820_fp8_kvcache_20260402","choices":[{"index":0,"delta":{"tool_calls":[{"index":0,"function":{"arguments":"lang"}}]},"logprobs":null,"finish_reason":null}]}
-
-data: {"id":"fc49ba80-6d85-4839-aa2d-a92b61e3267f","object":"chat.completion.chunk","created":1777297506,"model":"deepseek-v4-flash","system_fingerprint":"fp_058df29938_prod0820_fp8_kvcache_20260402","choices":[{"index":0,"delta":{"tool_calls":[{"index":0,"function":{"arguments":"="}}]},"logprobs":null,"finish_reason":null}]}
-
-data: {"id":"fc49ba80-6d85-4839-aa2d-a92b61e3267f","object":"chat.completion.chunk","created":1777297506,"model":"deepseek-v4-flash","system_fingerprint":"fp_058df29938_prod0820_fp8_kvcache_20260402","choices":[{"index":0,"delta":{"tool_calls":[{"index":0,"function":{"arguments":"zh"}}]},"logprobs":null,"finish_reason":null}]}
-
-data: {"id":"fc49ba80-6d85-4839-aa2d-a92b61e3267f","object":"chat.completion.chunk","created":1777297506,"model":"deepseek-v4-flash","system_fingerprint":"fp_058df29938_prod0820_fp8_kvcache_20260402","choices":[{"index":0,"delta":{"tool_calls":[{"index":0,"function":{"arguments":"\""}}]},"logprobs":null,"finish_reason":null}]}
-
-data: {"id":"fc49ba80-6d85-4839-aa2d-a92b61e3267f","object":"chat.completion.chunk","created":1777297506,"model":"deepseek-v4-flash","system_fingerprint":"fp_058df29938_prod0820_fp8_kvcache_20260402","choices":[{"index":0,"delta":{"tool_calls":[{"index":0,"function":{"arguments":"}"}}]},"logprobs":null,"finish_reason":null}]}
-
-data: {"id":"fc49ba80-6d85-4839-aa2d-a92b61e3267f","object":"chat.completion.chunk","created":1777297506,"model":"deepseek-v4-flash","system_fingerprint":"fp_058df29938_prod0820_fp8_kvcache_20260402","choices":[{"index":0,"delta":{"content":""},"logprobs":null,"finish_reason":"tool_calls"}],"usage":{"prompt_tokens":22573,"completion_tokens":60,"total_tokens":22633,"prompt_tokens_details":{"cached_tokens":22016},"prompt_cache_hit_tokens":22016,"prompt_cache_miss_tokens":557}}
-
-data: [DONE]
-
+{
+  "id": "d96a606b-4e47-44b1-a333-a1448ff259b5",
+  "object": "chat.completion",
+  "created": 1779853007,
+  "model": "deepseek-v4-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "没有相关记录，那我来帮你从头梳理。先问几个关键信息：\n\n1. **具体时间？** 下个月（6月）哪几天去？\n2. **航班是从哪个城市出发？** 我在帮你查看签证类型、天气这些准备工作时需要知道。\n3. **去伦敦主要干嘛？** 纯开会？拜访客户？还是也有自由时间？\n\n先给你一个**通用框架**，你补上细节后我可以帮你定制化：\n\n---\n\n### 📋 英国出差准备清单（通用版）\n\n**📄 证件 & 文件**\n- ✅ **护照** — 有效期至少还剩6个月以上\n- ✅ **签证** — 中国大陆护照去英国需要申请 **Standard Visitor Visa**，建议提前3-4周递交，如果还没办要抓紧了\n- ✅ **eVisa / BRP** — 英国正在全面电子化签证，注意确认入境需要的电子文件\n- ✅ 打印酒店预定单、机票行程单、邀请函（如有）\n- ✅ 护照复印件（随身 & 行李各一份）\n\n**💳 财务**\n- ✅ 开通**芯片信用卡**的境外支付功能，最好备一张Visa/Mastercard\n- ✅ 换少量英镑现金（£200-300足够，伦敦到处能刷卡）\n- ✅ 注册 **Revolut / Wise / Monzo** 之类的手续费低的卡也很实用\n\n**📱 通讯**\n- ✅ 确认国内手机号开通国际漫游，或者买英国本地SIM卡（EE / Three / Giffgaff）\n- ✅ 下载 **WhatsApp**（英国商务沟通主流工具）\n- ✅ 下载 **Google Maps** 并缓存伦敦离线地图\n\n**🔌 行装**\n- ✅ **转换插头**（英标三脚方头，Type G）— 这个一定要带，和欧洲大陆不一样\n- ✅ 6月伦敦气温 **12-20°C**，带一件薄外套/风衣，雨伞必备\n- ✅ 正装/商务休闲根据你行业和会议性质准备\n- ✅ 舒适的步行鞋（伦敦靠走）\n\n**🚇 交通**\n- ✅ **Oyster Card** 或直接手机绑 **Contactless** 银行卡坐地铁/Tube\n- ✅ 下载 **Tube Map** 或 **Citymapper** App\n- ✅ 希思罗机场到市区推荐 Heathrow Express（快）或 Piccadilly Line（便宜）\n\n**📝 其他**\n- ✅ 确认公司是否有国际出差保险\n- ✅ 英国的 NHS surcharge（健康附加费）签证时已缴\n- ✅ 时差：英国比中国晚 **7小时**\n\n---\n\n把具体日期和出发城市告诉我，我可以进一步帮你算签证时间线、查天气、甚至做一份每日行程规划 👇"
+      },
+      "finish_reason": "stop",
+      "logprobs": null
+    }
+  ],
+  "system_fingerprint": "fp_8b330d02d0_prod0820_fp8_kvcache_20260402",
+  "usage": {
+    "prompt_tokens": 22363,
+    "completion_tokens": 589,
+    "total_tokens": 22952,
+    "prompt_tokens_details": {
+      "cached_tokens": 22144
+    },
+    "prompt_cache_hit_tokens": 22144,
+    "prompt_cache_miss_tokens": 219
+  }
+}

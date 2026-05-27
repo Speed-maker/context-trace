@@ -1,0 +1,28 @@
+{
+  "id": "4e6bc425-2cdb-423c-b835-b48551d7d231",
+  "object": "chat.completion",
+  "created": 1779864380,
+  "model": "deepseek-v4-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "**现在不需要预约了，直接walk-in就行。**\n\n重要信息：\n\n- **免费入场** — 和大英博物馆一样\n- **直接门口排队安检入场**，不用提前约时间\n- **开放时间** — 每天10:00-17:00，周五延长到20:30\n- **排队时间** — 工作日上午人少，10-15分钟过安检；周末/旺季可能30-40分钟\n\n**但如果你只想逛精华：**\n\n大英博物馆太大（800万件藏品），出差时间有限的话，**建议直接锁定必须看的三件镇馆之宝就够**：\n\n1. **罗塞塔石碑** — 一楼埃及馆，进门右转，镇馆之宝\n2. **埃尔金大理石雕（帕特农神庙雕塑）** — 一楼希腊馆\n3. **埃及木乃伊** — 二楼埃及馆，整个馆最大的亮点\n\n大概1.5-2小时能把顶级馆藏逛完。如果想深度看，那得留半天。\n\n**小提醒：** 大英博物馆里面餐厅和咖啡厅都一般，建议附近那个红砖巷（Holborn方向）吃完再进去，或者逛完去Covent Garden吃。"
+      },
+      "finish_reason": "stop",
+      "logprobs": null
+    }
+  ],
+  "system_fingerprint": "fp_8b330d02d0_prod0820_fp8_kvcache_20260402",
+  "usage": {
+    "prompt_tokens": 27158,
+    "completion_tokens": 257,
+    "total_tokens": 27415,
+    "prompt_tokens_details": {
+      "cached_tokens": 27008
+    },
+    "prompt_cache_hit_tokens": 27008,
+    "prompt_cache_miss_tokens": 150
+  }
+}

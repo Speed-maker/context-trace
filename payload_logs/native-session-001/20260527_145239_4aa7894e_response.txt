@@ -1,0 +1,28 @@
+{
+  "id": "262dd3a2-0ea9-43fc-b816-f512ca35ecee",
+  "object": "chat.completion",
+  "created": 1779864760,
+  "model": "deepseek-v4-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "伦敦炸鱼薯条选择很多，挑几家公认的老牌：\n\n**Top 3 推荐：**\n\n| 店名 | 位置 | 特色 | 价格 |\n|------|------|------|------|\n| **Poppie's Fish & Chips** | 多家分店，Spitalfields/Soho/Camden | 伦敦最出名的，传统报纸包装，鳕鱼大块 | £12-16 |\n| **The Golden Hind** | Marylebone（Baker Street附近） | 1914年开的老店，炸鱼外酥里嫩，不油腻 | £13-15 |\n| **Fryer's Delight** | Holborn（离大英博物馆近） | 1962年开，坚持老式牛油炸法，味道浓郁 | £10-13 |\n\n**Poppie's** 名气最大，游客必打卡，出品稳定，拍出来好看。**The Golden Hind** 是伦敦人自己会去的，比Poppie's清淡一点但鱼肉更鲜。**Fryer's Delight**在Holborn，你逛完大英博物馆逛过去很方便。\n\n**点单注意：**\n- 默认配**粗薯条 + 豌豆泥（Mushy Peas）**，吃不惯豌豆泥可以换成沙拉\n- 浇上**麦芽醋（Malt Vinegar）** 才是正宗吃法，别只挤番茄酱\n- 鳕鱼（Cod）比黑线鳕（Haddock）更常见、更适合第一次吃\n\n如果你白天在Canary Wharf开会，晚上回市中心的话，**Poppie's在Spitalfields那家**离金丝雀码头只需要15分钟地铁，顺路。"
+      },
+      "finish_reason": "stop",
+      "logprobs": null
+    }
+  ],
+  "system_fingerprint": "fp_8b330d02d0_prod0820_fp8_kvcache_20260402",
+  "usage": {
+    "prompt_tokens": 30285,
+    "completion_tokens": 366,
+    "total_tokens": 30651,
+    "prompt_tokens_details": {
+      "cached_tokens": 30208
+    },
+    "prompt_cache_hit_tokens": 30208,
+    "prompt_cache_miss_tokens": 77
+  }
+}

@@ -19,7 +19,7 @@
     "accept-language": "*",
     "sec-fetch-mode": "cors",
     "accept-encoding": "gzip, deflate",
-    "content-length": "84514"
+    "content-length": "84185"
   },
   "body": {
     "model": "deepseek-chat",
@@ -30,15 +30,7 @@
       },
       {
         "role": "user",
-        "content": "A new session was started via /new or /reset. Execute your Session Startup sequence now - read the required files before responding to the user. If BOOTSTRAP.md exists in the provided Project Context, read it and follow its instructions first. Then greet the user in your configured persona, if one is provided. Be yourself - use your defined voice, mannerisms, and mood. Keep it to 1-3 sentences and ask what they want to do. If the runtime model differs from default_model in the system prompt, mention the default model. Do not mention internal steps, files, tools, or reasoning.\nCurrent time: Monday, April 27th, 2026 - 21:42 (Asia/Shanghai) / 2026-04-27 13:42 UTC"
-      },
-      {
-        "role": "assistant",
-        "content": "Hey — I'm here. What are we working on tonight?"
-      },
-      {
-        "role": "user",
-        "content": "Sender (untrusted metadata):\n```json\n{\n  \"label\": \"openclaw-control-ui\",\n  \"id\": \"openclaw-control-ui\"\n}\n```\n\n[Mon 2026-04-27 21:44 GMT+8] 下周六去杭州玩两天，有哪些最值得去的景点？"
+        "content": "A new session was started via /new or /reset. Execute your Session Startup sequence now - read the required files before responding to the user. If BOOTSTRAP.md exists in the provided Project Context, read it and follow its instructions first. Then greet the user in your configured persona, if one is provided. Be yourself - use your defined voice, mannerisms, and mood. Keep it to 1-3 sentences and ask what they want to do. If the runtime model differs from default_model in the system prompt, mention the default model. Do not mention internal steps, files, tools, or reasoning.\nCurrent time: Wednesday, May 27th, 2026 - 11:35 (Asia/Shanghai) / 2026-05-27 03:35 UTC"
       }
     ],
     "stream": true,

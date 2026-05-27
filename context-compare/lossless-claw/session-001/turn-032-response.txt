@@ -1,0 +1,39 @@
+{
+  "id": "6f1032e6-bd67-4bf6-9e71-a56845cbd689",
+  "object": "chat.completion",
+  "created": 1779853969,
+  "model": "deepseek-v4-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "让我查一下完整的对话记录来确认：",
+        "tool_calls": [
+          {
+            "index": 0,
+            "id": "call_00_UeliM8oX4KEWVDCsXu4Y7419",
+            "type": "function",
+            "function": {
+              "name": "lcm_expand_query",
+              "arguments": "{\"query\": \"canary wharf\", \"prompt\": \"What questions did the user ask about hotels near Canary Wharf, transport to ExCeL, and London Pass + boats to Greenwich? List all questions and answers given.\"}"
+            }
+          }
+        ]
+      },
+      "finish_reason": "tool_calls",
+      "logprobs": null
+    }
+  ],
+  "system_fingerprint": "fp_8b330d02d0_prod0820_fp8_kvcache_20260402",
+  "usage": {
+    "prompt_tokens": 29832,
+    "completion_tokens": 107,
+    "total_tokens": 29939,
+    "prompt_tokens_details": {
+      "cached_tokens": 28032
+    },
+    "prompt_cache_hit_tokens": 28032,
+    "prompt_cache_miss_tokens": 1800
+  }
+}

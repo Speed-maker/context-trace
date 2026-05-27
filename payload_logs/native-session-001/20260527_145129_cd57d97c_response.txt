@@ -1,0 +1,28 @@
+{
+  "id": "da1e15d6-6826-4d17-a023-155d121127f8",
+  "object": "chat.completion",
+  "created": 1779864689,
+  "model": "deepseek-v4-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "**看你想吃什么，两个都适合快吃，但风格不同：**\n\n**Pret A Manger ⭐（一般更推荐）**\n- **优势：** 拿了就走，不用等\n- 品类：三明治/卷饼/热汤/沙拉/热食碗，冷热都有\n- 速度：**全场最快**，扫码或Apple Pay付完30秒\n- 吃饱：一个经典三明治+饮料约 **£7-9**\n- 适合场景：**会议间隙、边走边吃、想不出吃啥就选Pret**\n\n**Wasabi**\n- **优势：** 热食选择更多\n- 品类：寿司/盖饭/拉面/咖喱饭，都是日式\n- 速度：排队选好→付钱→微波炉加热（部分店），**比Pret多2-3分钟**\n- 吃饱：一份热便当+味噌汤约 **£9-12**\n- 适合场景：**今天想吃热的，有10-15分钟坐下来吃**\n\n**最终建议：**\n- 时间紧、站着对付一顿 → **Pret**，闭眼拿一个三明治+一杯饮料，¥70搞定\n- 吃得想热乎、不差那5分钟 → **Wasabi**，咖喱鸡饭或鸡排丼比三明治暖和\n- 最佳策略：周一到Canary Wharf先看一眼两家位置，哪家当天不怎么排队就去哪家，反正都不踩雷"
+      },
+      "finish_reason": "stop",
+      "logprobs": null
+    }
+  ],
+  "system_fingerprint": "fp_8b330d02d0_prod0820_fp8_kvcache_20260402",
+  "usage": {
+    "prompt_tokens": 29901,
+    "completion_tokens": 316,
+    "total_tokens": 30217,
+    "prompt_tokens_details": {
+      "cached_tokens": 29824
+    },
+    "prompt_cache_hit_tokens": 29824,
+    "prompt_cache_miss_tokens": 77
+  }
+}

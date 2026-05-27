@@ -1,0 +1,28 @@
+{
+  "id": "a9f018d4-dc74-4d09-a56f-9bf6bdaa6207",
+  "object": "chat.completion",
+  "created": 1779863732,
+  "model": "deepseek-v4-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "伦敦落地后买卡很方便，给你几个方案对比一下：\n\n---\n\n**方案一：机场买实体卡（最省心）**\n- **Giffgaff** — 性价比之王，12GB/£10、20GB/£15，30天有效期，覆盖没问题\n- **EE** — 信号最好（尤其地铁站台覆盖不错），贵一些，10GB/£20左右\n- **Vodafone** — 中规中矩，15GB/£15\n- 看你下飞机拿行李的机场：**希思罗/盖特威克/斯坦斯特德**的WHSmith便利店都有卖\n\n推荐 **Giffgaff**，便宜、信号够用、用完扔了不心疼。\n\n**方案二：提前买 eSIM（更方便）**\n如果你手机支持eSIM（iPhone XS之后、大部分近两年安卓都行）：\n- **Airalo** — 1GB/£4.5起，买个大点的套餐就行，下飞机开机即用\n- **Holafly** — 无限流量版本，7天/£19，适合流量大户\n\n好处是不用换SIM卡，国内号码也保持在线收验证码。\n\n**方案三：中国移动/电信/联通的国际漫游包**\n- 如果你不介意保留原号，三家都有欧洲流量包，一般7天78-128元人民币，比按流量扣款划算，但不如当地卡便宜\n\n---\n\n**我的建议：** 如果手机支持eSIM，提前买一张Airalo或Giffgaff的eSIM，到了自动激活，3分钟搞定。如果不支持，落地去WHSmith买张Giffgaff实体卡，选£15/20GB的足够一周用。\n\n需要我帮你看看Airalo上英国套餐的具体价格吗？"
+      },
+      "finish_reason": "stop",
+      "logprobs": null
+    }
+  ],
+  "system_fingerprint": "fp_8b330d02d0_prod0820_fp8_kvcache_20260402",
+  "usage": {
+    "prompt_tokens": 21463,
+    "completion_tokens": 386,
+    "total_tokens": 21849,
+    "prompt_tokens_details": {
+      "cached_tokens": 21376
+    },
+    "prompt_cache_hit_tokens": 21376,
+    "prompt_cache_miss_tokens": 87
+  }
+}

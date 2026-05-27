@@ -1,0 +1,28 @@
+{
+  "id": "0b055ded-ac03-44c1-aa3f-c296621dca84",
+  "object": "chat.completion",
+  "created": 1779863646,
+  "model": "deepseek-v4-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "**英国用的是Type G插座**，三个扁方孔呈三角形排列，和国内完全不兼容。\n\n**必须带转换插头**，多带一两个比较保险——万一手机充电器、笔记本电源、充电宝要同时充，一个转换头转不过来。\n\n我一般建议：\n- **至少带2个转换插头**（行李箱一个、随身包一个）\n- 再配一个**魔方插线板**（国内那种USB魔方，插在转换头上，一下多出好几个口），这样酒店一个插座就够了\n\n如果忘带了，伦敦机场便利店、酒店前台、附近的Currys/Argos都能买到，大概£5-10一个，就是刚落地不太方便。\n\n要我把转换插头、充电器这些列到上面的准备清单里，做成可勾选的文档一起生成？"
+      },
+      "finish_reason": "stop",
+      "logprobs": null
+    }
+  ],
+  "system_fingerprint": "fp_8b330d02d0_prod0820_fp8_kvcache_20260402",
+  "usage": {
+    "prompt_tokens": 20992,
+    "completion_tokens": 171,
+    "total_tokens": 21163,
+    "prompt_tokens_details": {
+      "cached_tokens": 20096
+    },
+    "prompt_cache_hit_tokens": 20096,
+    "prompt_cache_miss_tokens": 896
+  }
+}

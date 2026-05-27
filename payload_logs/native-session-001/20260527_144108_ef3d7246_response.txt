@@ -1,0 +1,28 @@
+{
+  "id": "6216f266-844f-486f-9819-0374a66430c6",
+  "object": "chat.completion",
+  "created": 1779864068,
+  "model": "deepseek-v4-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "**对，更方便，而且我建议你直接用这个方案。**\n\n理由很简单：\n\n1. **不用买卡、不用退卡、不用管余额**\n2. **价格一样** — Contactless 跟 Oyster Card 享受同样的每日封顶\n3. **不用专门找机器充值** — 刷一次算一次\n4. **退卡少一个手续** — Oyster最后还要去退了拿回£7押金，Contactless不用管\n\n**不过有个坑要注意：** 国内发的 Visa/Mastercard 信用卡，大部分支持境外 Contactless 支付，但**有的银行默认关掉了境外免密支付**。出发前最好打客服确认一下：开通境外免密功能、或者小额支付不需要输 PIN。\n\n另外建议 **Apple Pay 绑定这张卡**，手机刷比掏卡刷更顺手，也不用担心卡被读。\n\n**总结：** 手机绑好卡 → 开通境外免密 → 到伦敦进出站直接刷手机。搞定。"
+      },
+      "finish_reason": "stop",
+      "logprobs": null
+    }
+  ],
+  "system_fingerprint": "fp_8b330d02d0_prod0820_fp8_kvcache_20260402",
+  "usage": {
+    "prompt_tokens": 23372,
+    "completion_tokens": 208,
+    "total_tokens": 23580,
+    "prompt_tokens_details": {
+      "cached_tokens": 23040
+    },
+    "prompt_cache_hit_tokens": 23040,
+    "prompt_cache_miss_tokens": 332
+  }
+}

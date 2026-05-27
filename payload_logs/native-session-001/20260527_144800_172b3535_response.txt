@@ -1,0 +1,28 @@
+{
+  "id": "df0dca54-b4c8-4ada-bad8-5ff1e250796a",
+  "object": "chat.completion",
+  "created": 1779864480,
+  "model": "deepseek-v4-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "**不一定坐船，但坐船是体验最好的方式。**\n\n**几种去法对比：**\n\n| 方式 | 时间 | 费用 | 体验 |\n|------|------|------|------|\n| 🚢 **泰晤士河游船（Uber Boat）** | 约40分钟 | £10-15（刷Oyster同价） | **最推荐**，泰晤士河精华段 |\n| 🚇 地铁+DLR | 约30分钟 | £4-5 | 最快最便宜，但纯交通工具 |\n| 🚶 地铁到Cutty Sark+走过去 | — | — | DLR到站就是公园外 |\n\n**强烈推荐坐船去：**\n- 从**Embankment/Pier**上船，沿泰晤士河开过去，经过伦敦眼、塔桥、金丝雀码头\n- 一路就是半个伦敦观光，**船上看到的塔桥和碎片大厦比岸上好看**\n- 到**格林尼治码头（Greenwich Pier）**下船，走5分钟到天文台\n\n**最省时的方案：** 如果你只有半天，坐船过去+逛完从格林尼治码头坐船到Canary Wharf转地铁回来，不走回头路。\n\n**一个提醒：** 格林尼治天文台在山上，**要爬一个小坡**（格林尼治公园里的丘陵），穿舒服的鞋。不过坡顶就是本初子午线那条线，可以一脚踩东半球一脚踩西半球拍照。"
+      },
+      "finish_reason": "stop",
+      "logprobs": null
+    }
+  ],
+  "system_fingerprint": "fp_8b330d02d0_prod0820_fp8_kvcache_20260402",
+  "usage": {
+    "prompt_tokens": 27807,
+    "completion_tokens": 323,
+    "total_tokens": 28130,
+    "prompt_tokens_details": {
+      "cached_tokens": 27648
+    },
+    "prompt_cache_hit_tokens": 27648,
+    "prompt_cache_miss_tokens": 159
+  }
+}

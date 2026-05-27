@@ -1,0 +1,28 @@
+{
+  "id": "517aaa70-4d32-4fe4-98eb-c77c394a8e55",
+  "object": "chat.completion",
+  "created": 1779863692,
+  "model": "deepseek-v4-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "对，英国电压是 **230V / 50Hz**，和中国一样。所以只要你的吹风机支持宽电压（一般标的是 **100-240V**），直接插转换头就能用，不需要变压器。\n\n看吹风机上的铭牌或充电器上的小字：\n- 写着 **100-240V** → 放心带，转个插头就行\n- 只写着 **220V** → 也能用，基本没差别\n- 只写着 **110V**（比如某些日本牌或美国款）→ **别带**，插上去可能烧掉\n\n一般国内买的吹风机现在基本都是宽电压的，大概率没问题。\n\n要不要我帮你把这份清单做成一个可直接勾选的 Markdown 文档保存下来？"
+      },
+      "finish_reason": "stop",
+      "logprobs": null
+    }
+  ],
+  "system_fingerprint": "fp_8b330d02d0_prod0820_fp8_kvcache_20260402",
+  "usage": {
+    "prompt_tokens": 21234,
+    "completion_tokens": 157,
+    "total_tokens": 21391,
+    "prompt_tokens_details": {
+      "cached_tokens": 21120
+    },
+    "prompt_cache_hit_tokens": 21120,
+    "prompt_cache_miss_tokens": 114
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "id": "71335099-24e8-4826-9f24-c0950ef09152",
+  "object": "chat.completion",
+  "created": 1779853824,
+  "model": "deepseek-v4-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "金丝雀码头（Canary Wharf）的**工作日午餐**价格还行，没有想象中那么夸张。毕竟是金融区，打工人多，连锁简餐和快餐很齐全。\n\n### 💰 价格档位\n\n| 档次 | 人均 | 代表 |\n|------|-----|------|\n| 🥪 **快餐/简餐** | **£8-12** | Pret、Wasabi、Itsu、Leon、Subway、Coco Di Mama |\n| 🍜 **商场美食广场** | **£10-15** | Jubilee Place 的 Food Court、Crossrail Place 里选择很多 |\n| 🍝 **正常餐厅午餐** | **£15-25** | Wagamama、Pizza Express、Zizzi |\n| 🍽️ **正式商务午餐** | **£25+** | Roka、Boqueria、Big Easy |\n\n### 🎯 推荐\n\n**工作日午餐 £10-15 吃得饱没问题。** 推荐几个：\n\n- **Crossrail Place 商场** — 负一层有个大美食广场，烤肉饭、寿司、河粉、咖喱都有\n- **Jubilee Place 的 Food Hall** — 更多选择，也有环境好的座位\n- **Canada Square 附近 Pret/Wasabi** — 快速解决，5 分钟搞定\n\n### 📌 但注意\n\n- **晚餐**就贵了，金融区下班后人少很多，但好餐厅都在那边开晚餐（人均 £40-80）\n- **周末**更冷清，很多简餐店不开门\n- **去格林尼治很近** — 从 Canary Wharf 坐船到格林尼治只要 **5-10 分钟**（一站船），如果你下午开完会可以去逛一下 🚢"
+      },
+      "finish_reason": "stop",
+      "logprobs": null
+    }
+  ],
+  "system_fingerprint": "fp_8b330d02d0_prod0820_fp8_kvcache_20260402",
+  "usage": {
+    "prompt_tokens": 27320,
+    "completion_tokens": 383,
+    "total_tokens": 27703,
+    "prompt_tokens_details": {
+      "cached_tokens": 26880
+    },
+    "prompt_cache_hit_tokens": 26880,
+    "prompt_cache_miss_tokens": 440
+  }
+}

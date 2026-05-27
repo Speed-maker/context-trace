@@ -1,0 +1,28 @@
+{
+  "id": "a6c4a49e-7a93-4b38-b1c6-892471e3e95c",
+  "object": "chat.completion",
+  "created": 1779853613,
+  "model": "deepseek-v4-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "**不需要了。**\n\n大英博物馆已经取消了预约入场制，现在可以直接 **walk-in**，免费入场。\n\n不过要注意几点：\n\n| 项目 | 说明 |\n|------|------|\n| **是否需预约** | ❌ 不用，直接去就行 |\n| **门票** | **免费** |\n| **开放时间** | 每天 10:00–17:00（周五延长至 20:30） |\n| **热门时段** | 中午到下午人最多，建议 **开门就去** 或 **周五晚场** |\n\n---\n\n### 💡 小贴士\n\n- **安检**：有包要过安检，队伍可能排队，高峰时排 10-20 分钟\n- **导览**：如果想听讲解，可以提前在官网约**免费导览团**（名额有限），或者花 £5 租语音导览器\n- **必看**：罗塞塔石碑、帕特农神庙雕塑、埃及木乃伊、中国馆（瓷器/书画）\n- **建议逛 2-3 小时**，走马观花 1 小时也行，但太大了看不过来\n\n如果要专门去中国馆，注意它有时候会临时关闭翻修，出发前官网确认一下。"
+      },
+      "finish_reason": "stop",
+      "logprobs": null
+    }
+  ],
+  "system_fingerprint": "fp_8b330d02d0_prod0820_fp8_kvcache_20260402",
+  "usage": {
+    "prompt_tokens": 24871,
+    "completion_tokens": 263,
+    "total_tokens": 25134,
+    "prompt_tokens_details": {
+      "cached_tokens": 24320
+    },
+    "prompt_cache_hit_tokens": 24320,
+    "prompt_cache_miss_tokens": 551
+  }
+}

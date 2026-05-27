@@ -1,0 +1,28 @@
+{
+  "id": "e5c8f9bf-5531-4340-a1ec-2d9482d81cfa",
+  "object": "chat.completion",
+  "created": 1779863759,
+  "model": "deepseek-v4-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "实话说，**伦敦市区两者差别不大**，日常刷地图、发消息、看视频都没问题。但有几点差异需要注意：\n\n**EE 的优势：**\n- **地铁站台有信号**（London Underground部分站台和隧道覆盖），Giffgaff大部分没有\n- 人多的区域（牛津街、Liverpool Street高峰期）速度更稳\n- 整体覆盖在伦敦排第一\n\n**Giffgaff 的短板：**\n- 用的是**Vodafone/O2的网络**，属于虚拟运营商（MVNO），优先级低一些\n- 高峰时段（上下班、热门景点）可能降速\n- 地铁里基本失联\n\n**但是——**\nGiffgaff £15/20GB，EE £20/10GB，差价摆在那。除非你每天要坐很久地铁、对通勤路上刷手机有刚需，否则对我来说 **Giffgaff完全够用**。伦敦地铁里大部分人也是没信号的，习惯了。\n\n**综合建议：** 省心+性价比选 Giffgaff £15；如果你特别看重地铁里能刷手机，EE £20也不亏。"
+      },
+      "finish_reason": "stop",
+      "logprobs": null
+    }
+  ],
+  "system_fingerprint": "fp_8b330d02d0_prod0820_fp8_kvcache_20260402",
+  "usage": {
+    "prompt_tokens": 21919,
+    "completion_tokens": 241,
+    "total_tokens": 22160,
+    "prompt_tokens_details": {
+      "cached_tokens": 21760
+    },
+    "prompt_cache_hit_tokens": 21760,
+    "prompt_cache_miss_tokens": 159
+  }
+}

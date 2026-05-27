@@ -1,0 +1,28 @@
+{
+  "id": "2c2e5051-758d-4801-9cb1-8f84f8158463",
+  "object": "chat.completion",
+  "created": 1779853775,
+  "model": "deepseek-v4-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "**能用。**\n\nThames Clippers（Uber Boat）完全接受 **Oyster Card** 和 **Contactless 银行卡/Apple Pay**，跟坐地铁公交一样，上船闸刷一下就行。\n\n### 费用说明\n\n| 支付方式 | 到格林尼治的费用 |\n|---------|---------------|\n| **Oyster Card** | 按区域自动扣费，约 **£10-12** |\n| **Contactless 银行卡** | 同上，还自动 **日计费封顶** |\n| **Apple Pay/Google Pay** | 同上 |\n\n### ⚠️ 注意\n\n- 船费 **比地铁贵不少**（地铁 £5-7），但沿途风景值得\n- Oyster 和 Contactless 在 Thames Clippers 上 **也参与日封顶**（但不跟地铁公交的封顶合并，是独立的船运封顶）\n- 如果你当天坐很多趟船，封顶大约 **£18-20 一天**，超过后免费坐\n\n所以如果只是一个单程去格林尼治，刷 Oyster 或 Contactless 最省事；如果想回程也坐船，注意日封顶可能划算。"
+      },
+      "finish_reason": "stop",
+      "logprobs": null
+    }
+  ],
+  "system_fingerprint": "fp_8b330d02d0_prod0820_fp8_kvcache_20260402",
+  "usage": {
+    "prompt_tokens": 26542,
+    "completion_tokens": 251,
+    "total_tokens": 26793,
+    "prompt_tokens_details": {
+      "cached_tokens": 25984
+    },
+    "prompt_cache_hit_tokens": 25984,
+    "prompt_cache_miss_tokens": 558
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "id": "13964f26-c661-4a3c-ab54-b8f873b80677",
+  "object": "chat.completion",
+  "created": 1779864794,
+  "model": "deepseek-v4-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "最初的完整问题是出行前的准备清单，后面聊着聊着就发散开了 —— 这三个问题我分着答：\n\n---\n\n**① 金丝雀码头 → ExCeL展馆**\n\n最近路线：**坐DLR。** 从Canary Wharf站坐DLR（Beckton方向），**7-10分钟直达Custom House站，出站就是ExCeL**。\n\n**具体操作：**\n- Canary Wharf DLR站上车（跟地铁是分开的站，在Jubilee Place旁边）\n- 选Custom House/Beckton方向\n- **4站，约7分钟**\n- 刷Oyster/Contactless，Zone 2-3，约**£3.50**\n- 如果住万豪或附近酒店，走过去DLR站也是步行距离\n\n---\n\n**② London Pass包不包含去格林尼治的船票**\n\n**不包含。** London Pass只包含景点门票，**交通费用不包括在内**。\n\n不过有一条可以注意：London Pass里包含**Thames City Cruises的Hop-On Hop-Off船票**（不是Uber Boat那条），如果你买的是**含游船版本的London Pass**，确实有一段泰晤士河游船是包的，但那主要是观光船，航行时刻和上下站点不如Uber Boat灵活。\n\n如果想去格林尼治，建议直接**刷Oyster/Contactless坐Uber Boat**，大约£10-15一趟，London Pass不让进那个闸机。\n\n---\n\n需要我把这几条整理进之前的出行清单里，一起生成文档吗？"
+      },
+      "finish_reason": "stop",
+      "logprobs": null
+    }
+  ],
+  "system_fingerprint": "fp_8b330d02d0_prod0820_fp8_kvcache_20260402",
+  "usage": {
+    "prompt_tokens": 30748,
+    "completion_tokens": 328,
+    "total_tokens": 31076,
+    "prompt_tokens_details": {
+      "cached_tokens": 30592
+    },
+    "prompt_cache_hit_tokens": 30592,
+    "prompt_cache_miss_tokens": 156
+  }
+}

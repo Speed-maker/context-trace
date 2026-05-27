@@ -1,0 +1,28 @@
+{
+  "id": "a3a51a61-abe2-4245-8b49-f49c53dcae3e",
+  "object": "chat.completion",
+  "created": 1779864427,
+  "model": "deepseek-v4-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "**明确告诉你：中国馆目前是关闭的，不在常规开放范围内。**\n\n大英博物馆的**中国馆（Room 33）**是它最大的国别展馆之一，有**超过2万件中国文物**，从新石器时代到现代的瓷器、书画、玉器、青铜器都有，论数量和质量在全球海外中国文物收藏里都是排前几的。\n\n**但问题是——** 这个馆**长期轮展，不是一直开放**。每次开一阵就关一阵，最近一段时间基本没开放过。官方原因说的\"翻新维护\"，但实话说已经关了很久了。\n\n**那还能看到中国文物吗？**\n- **能**，不过散落在其他常设展馆里\n- 比如**陶瓷馆（Room 95）**常年展出大量中国瓷器，包括汝窑、青花瓷这些精品\n- **中国佛像和壁画**也能在其他亚洲馆区看到一些\n\n**底线建议：** 别冲着中国馆去，大概率扑空。大英博物馆的**埃及馆、希腊馆、中东馆**反而是最值得你花时间的精品区。如果想看中国文物，**不如直接去北京的故宫或者国博**，真品比流落在外的多得多。"
+      },
+      "finish_reason": "stop",
+      "logprobs": null
+    }
+  ],
+  "system_fingerprint": "fp_8b330d02d0_prod0820_fp8_kvcache_20260402",
+  "usage": {
+    "prompt_tokens": 27480,
+    "completion_tokens": 259,
+    "total_tokens": 27739,
+    "prompt_tokens_details": {
+      "cached_tokens": 27392
+    },
+    "prompt_cache_hit_tokens": 27392,
+    "prompt_cache_miss_tokens": 88
+  }
+}

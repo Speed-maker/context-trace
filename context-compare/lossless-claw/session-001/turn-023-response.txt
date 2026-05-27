@@ -1,0 +1,28 @@
+{
+  "id": "018be909-1873-4ab4-a400-454fa89743ba",
+  "object": "chat.completion",
+  "created": 1779853640,
+  "model": "deepseek-v4-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "**多，而且质量很高** — 大英博物馆的中国馆（Room 33）是**欧洲最大的中国文物展厅之一**，藏品超过 2 万件，但常设展出的只是其中一部分。\n\n### 📦 大概情况\n\n| 范围 | 内容 |\n|------|------|\n| **时代跨度** | 新石器时代 → 明清，连近代都有 |\n| **类别** | 陶瓷/玉器/青铜器/书画/雕塑/纺织品 |\n| **几件镇馆之宝** | 女史箴图（唐代摹本）、景德镇瓷器系列、商周青铜器、敦煌壁画 |\n| **面积** | 占一整层，慢慢逛至少 **45 分钟到 1 小时** |\n\n### ⚠️ 但有个坑\n\n中国馆 **时不时会关闭翻修或轮换展品**，尤其是书画区（为了保护纸质文物，女史箴图一年只展出一段时间）。出发前最好去官网确认一下 Room 33 当前是否开放。\n\n### 💬 如果你对特定东西感兴趣\n\n比如陶瓷、青铜器、或者想专门看女史箴图，我可以帮你查一下最近的开放状态和展出安排。"
+      },
+      "finish_reason": "stop",
+      "logprobs": null
+    }
+  ],
+  "system_fingerprint": "fp_8b330d02d0_prod0820_fp8_kvcache_20260402",
+  "usage": {
+    "prompt_tokens": 25261,
+    "completion_tokens": 257,
+    "total_tokens": 25518,
+    "prompt_tokens_details": {
+      "cached_tokens": 24832
+    },
+    "prompt_cache_hit_tokens": 24832,
+    "prompt_cache_miss_tokens": 429
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "id": "0b054e3e-1197-4316-ba83-785bc4a697f0",
+  "object": "chat.completion",
+  "created": 1779864322,
+  "model": "deepseek-v4-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "**对，必须预约，不能walk-in。**\n\n具体规则：\n\n- **免费预约** — 官网提前2-3周放票，每周一放下一轮的票，拼手速\n- **名额极少** — 每天就几个时段放号，周末的票基本放出来10分钟内被抢光\n- **备用方案** — 如果抢不到免费票，可以**订上面的餐厅或酒吧**（Darwin Brasserie / Fenchurch Restaurant / Sky Pod Bar），消费£30-50，订了就直接上去，不用抢免费票\n- **现场不卖票** — 到柜台说想上去，保安会让你扫码预约，没约就进不去\n\n所以如果你想上去又没抢到免费票，**订个Sky Pod Bar的位子**喝杯酒，不贵还不用排队，顺便看个日落，算是性价比最高的备选方案。"
+      },
+      "finish_reason": "stop",
+      "logprobs": null
+    }
+  ],
+  "system_fingerprint": "fp_8b330d02d0_prod0820_fp8_kvcache_20260402",
+  "usage": {
+    "prompt_tokens": 26611,
+    "completion_tokens": 187,
+    "total_tokens": 26798,
+    "prompt_tokens_details": {
+      "cached_tokens": 26496
+    },
+    "prompt_cache_hit_tokens": 26496,
+    "prompt_cache_miss_tokens": 115
+  }
+}

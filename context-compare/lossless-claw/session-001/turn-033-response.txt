@@ -1,0 +1,28 @@
+{
+  "id": "8d6f30a8-4379-49e9-a560-d699a46ef723",
+  "object": "chat.completion",
+  "created": 1779854129,
+  "model": "deepseek-v4-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "你没问过以下三个问题——至少在当前这个对话的历史里没有记录：\n\n1. **\"最开始问的完整问题是什么\"** — 没有更早的完整问题了，你进这个对话的第一个问题就是关于伦敦商务旅行的准备（签证、插座、手机卡那些），上面那个总结就是对话的开头内容。\n\n2. **\"金丝雀码头附近那家酒店去ExCeL怎么走\"** — 你没提过具体的酒店，也没问过去 ExCeL 展馆的路线。\n\n3. **\"买London Pass坐去格林尼治的船包含在内吗\"** — 这个问题也没问过。之前只提到 London Pass 和船/格林尼治有关的，是说你买 London Pass 的话包含伦敦眼，但**船是不包含的**（London Pass不含交通）。Thames Clippers 到格林尼治是另外刷 Oyster / Contactless 的。\n\n你是之前跟别的对话聊过这些问题吗？如果是，我可以帮你查其他会话的历史。或者你想现在开始问——酒店、ExCeL 交通、London Pass 含不含船票，我都可以直接答。"
+      },
+      "finish_reason": "stop",
+      "logprobs": null
+    }
+  ],
+  "system_fingerprint": "fp_8b330d02d0_prod0820_fp8_kvcache_20260402",
+  "usage": {
+    "prompt_tokens": 30278,
+    "completion_tokens": 238,
+    "total_tokens": 30516,
+    "prompt_tokens_details": {
+      "cached_tokens": 28672
+    },
+    "prompt_cache_hit_tokens": 28672,
+    "prompt_cache_miss_tokens": 1606
+  }
+}

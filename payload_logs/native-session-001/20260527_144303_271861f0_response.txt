@@ -1,0 +1,28 @@
+{
+  "id": "5e1737f8-f18c-40dd-8d89-b792690eeeea",
+  "object": "chat.completion",
+  "created": 1779864184,
+  "model": "deepseek-v4-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "**要提前订，而且建议提前至少2-3天。**\n\n不提前订的话，现场排队是常见操作，热门时段排1小时不稀奇。网上订的好处：\n\n- **选时间段** — 到点直接去，跳过买票队（但安检队还是得排）\n- **便宜** — 提前订比现场买便宜£5-8\n- **选时间** — 建议订**傍晚日落前一小时**的时段，伦敦天际线在夕阳下最好看，大本钟和议会大厦都能拍到金黄色的\n\n不过你先确认一下行程——出差一周，有没有空去玩？要不要我把伦敦眼周边值得逛的也给你顺一下（泰晤士河沿岸、南岸艺术中心、博罗市场都在附近），帮你规划个半天的路线？"
+      },
+      "finish_reason": "stop",
+      "logprobs": null
+    }
+  ],
+  "system_fingerprint": "fp_8b330d02d0_prod0820_fp8_kvcache_20260402",
+  "usage": {
+    "prompt_tokens": 24870,
+    "completion_tokens": 167,
+    "total_tokens": 25037,
+    "prompt_tokens_details": {
+      "cached_tokens": 24704
+    },
+    "prompt_cache_hit_tokens": 24704,
+    "prompt_cache_miss_tokens": 166
+  }
+}

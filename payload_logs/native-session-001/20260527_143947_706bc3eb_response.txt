@@ -1,0 +1,28 @@
+{
+  "id": "b0ab1c0b-cf8b-4e2e-9881-af94b0ffd0bf",
+  "object": "chat.completion",
+  "created": 1779863987,
+  "model": "deepseek-v4-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "核心就是 **时间 vs 钱** 的选择：\n\n| | **Heathrow Express** | **Elizabeth Line** |\n|---|---|---|\n| 时间 | 15分钟 | 30分钟 |\n| 价格 | £25-37 | £12-13 |\n| 频率 | 每15分钟一班 | 每5-10分钟一班 |\n| 舒适度 | 座位宽敞，行李架大 | 高峰可能没座 |\n| 推荐场景 | 赶时间/公司报销 | 不着急/自费/背包客 |\n\n**我的判断：**\n\n如果是**出差、公司报销**，直接 Heathrow Express，15分钟到，省下来的时间在酒店歇口气再出门，出差那一票活还等着你呢，时间就是钱。\n\n如果是**自费、不赶时间**，Elizabeth Line 省20多镑，多坐15分钟也不遭罪，班次还更密。\n\n**一个小提醒：** 如果你买Heathrow Express的票，**提前在官网或app买**比现场机器买便宜很多，现场买£37，提前买 £25 起。Elizabeth Line 直接刷Contactless银行卡/Oyster Card就行，无需提前购票。"
+      },
+      "finish_reason": "stop",
+      "logprobs": null
+    }
+  ],
+  "system_fingerprint": "fp_8b330d02d0_prod0820_fp8_kvcache_20260402",
+  "usage": {
+    "prompt_tokens": 22565,
+    "completion_tokens": 248,
+    "total_tokens": 22813,
+    "prompt_tokens_details": {
+      "cached_tokens": 22400
+    },
+    "prompt_cache_hit_tokens": 22400,
+    "prompt_cache_miss_tokens": 165
+  }
+}
