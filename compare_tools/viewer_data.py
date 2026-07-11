@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import difflib
 import json
+import re
 from pathlib import Path
 from typing import Any
 
@@ -24,7 +25,7 @@ def _as_text(content: Any) -> str:
     if content is None:
         return ""
     if isinstance(content, str):
-        return content
+        return _format_json_string(content)
     if isinstance(content, list):
         parts: list[str] = []
         for item in content:
@@ -36,8 +37,37 @@ def _as_text(content: Any) -> str:
                     parts.append(text)
                 elif item.get("type") == "text" and isinstance(item.get("content"), str):
                     parts.append(item["content"])
+                else:
+                    parts.append(json.dumps(item, ensure_ascii=False, indent=2))
+            else:
+                parts.append(json.dumps(item, ensure_ascii=False, indent=2))
         return "\n".join(part for part in parts if part)
-    return json.dumps(content, ensure_ascii=False)
+    return json.dumps(content, ensure_ascii=False, indent=2)
+
+
+def _format_json_string(value: str) -> str:
+    stripped = value.strip()
+    if not stripped or stripped[0] not in "[{":
+        return value
+    try:
+        payload = json.loads(stripped)
+    except json.JSONDecodeError:
+        return value
+    if isinstance(payload, (dict, list)):
+        return json.dumps(payload, ensure_ascii=False, indent=2)
+    return value
+
+
+def _message_display_text(message: dict[str, Any]) -> str:
+    """Render the complete model message without hiding non-content fields."""
+    text = _as_text(message.get("content"))
+    extra = {key: value for key, value in message.items() if key not in {"role", "content"}}
+    if not extra:
+        return text
+    extra_text = json.dumps(extra, ensure_ascii=False, indent=2)
+    if text:
+        return f"{text}\n\n{extra_text}"
+    return extra_text
 
 
 def _load_json(path: Path | None) -> Any:
@@ -139,7 +169,7 @@ def _messages_from_request(request_payload: Any) -> list[dict[str, Any]]:
     for index, message in enumerate(raw_messages or []):
         if not isinstance(message, dict):
             continue
-        text = _as_text(message.get("content"))
+        text = _message_display_text(message)
         messages.append(
             {
                 "index": index,
@@ -197,6 +227,30 @@ def _last_user(messages: list[dict[str, Any]]) -> str:
         if message["role"] == "user":
             return str(message["content"])
     return ""
+
+
+def _question_key(text: str) -> str:
+    return " ".join(_user_question_text(text).split()).casefold()
+
+
+def _user_question_text(text: str) -> str:
+    value = text.strip()
+    value = re.sub(
+        r"^Sender \(untrusted metadata\):\s*```json\s*.*?\s*```\s*",
+        "",
+        value,
+        flags=re.DOTALL,
+    ).strip()
+    value = re.sub(r"^\[[^\]]+\]\s*", "", value).strip()
+    return value or text.strip()
+
+
+def _turn_question(detail: dict[str, Any] | None, turn_id: str) -> tuple[str, str]:
+    question = ((detail or {}).get("qa") or {}).get("user") or ""
+    key = _question_key(str(question))
+    if key:
+        return key, str(question)
+    return f"__turn__:{turn_id}", ""
 
 
 def _assistant_response(response_payload: Any) -> str:
@@ -288,10 +342,12 @@ def get_session(compare_root: Path, session_name: str) -> dict[str, Any]:
     native_dir, lossless_dir = _side_dirs(compare_root, session_name)
     native_turns = _turn_paths(native_dir)
     lossless_turns = _turn_paths(lossless_dir)
-    turn_ids = sorted(set(native_turns) | set(lossless_turns))
+    native_details = _side_details_by_turn(native_turns, NATIVE_SOURCE)
+    lossless_details = _side_details_by_turn(lossless_turns, LOSSLESS_SOURCE)
+    aligned_groups = _align_question_groups(native_details, lossless_details)
     summaries = [
-        _turn_summary(turn_id, native_turns.get(turn_id), lossless_turns.get(turn_id))
-        for turn_id in turn_ids
+        _aligned_turn_summary(index, native_group, lossless_group)
+        for index, (native_group, lossless_group) in enumerate(aligned_groups, start=1)
     ]
     return {
         "session": next(
@@ -306,6 +362,194 @@ def get_session(compare_root: Path, session_name: str) -> dict[str, Any]:
             },
         ),
         "turns": summaries,
+    }
+
+
+def _final_question_summaries(
+    native_turn_id: str | None,
+    native: dict[str, Any] | None,
+    lossless_turn_id: str | None,
+    lossless: dict[str, Any] | None,
+) -> list[dict[str, Any]]:
+    rows = _question_rows(
+        (native or {}).get("messages", []),
+        (lossless or {}).get("messages", []),
+    )
+    summaries: list[dict[str, Any]] = []
+    for index, row in enumerate(rows, start=1):
+        summaries.append(
+            {
+                "turn_id": f"question-{index:03d}",
+                "alignment": "user-question",
+                "paired": row["kind"] == "equal",
+                "native_turn_ids": [native_turn_id] if native_turn_id else [],
+                "lossless_turn_ids": [lossless_turn_id] if lossless_turn_id else [],
+                "native_turn_id": native_turn_id,
+                "lossless_turn_id": lossless_turn_id,
+                "native": _compact_side(native),
+                "lossless": _compact_side(lossless),
+                "last_user_preview": _preview(str(row.get("question") or "")),
+                "assistant_preview": "",
+                "message_diff_count": 0 if row["kind"] == "equal" else 1,
+                "tool_diff_count": 0,
+                "param_diff_count": 0,
+            }
+        )
+    return summaries
+
+
+def _final_side_detail(
+    turns: dict[str, dict[str, Path | None]],
+    source: str,
+) -> tuple[str | None, dict[str, Any] | None]:
+    fallback: tuple[str | None, dict[str, Any] | None] = (None, None)
+    candidate: tuple[str | None, dict[str, Any] | None] = (None, None)
+    for turn_id, turn in sorted(turns.items()):
+        detail = _side_detail(turn, source)
+        fallback = (turn_id, detail)
+        if detail and detail.get("response_path") and detail["params"].get("finish_reason") != "tool_calls":
+            candidate = (turn_id, detail)
+    return candidate if candidate[1] is not None else fallback
+
+
+def _final_context_summary(
+    native_turn_id: str | None,
+    native: dict[str, Any] | None,
+    lossless_turn_id: str | None,
+    lossless: dict[str, Any] | None,
+) -> dict[str, Any]:
+    detail = _compare_details(native, lossless)
+    preferred = native or lossless or {}
+    alt = lossless or native or {}
+    return {
+        "turn_id": "final-context",
+        "alignment": "final-context",
+        "paired": native is not None and lossless is not None,
+        "native_turn_ids": [native_turn_id] if native_turn_id else [],
+        "lossless_turn_ids": [lossless_turn_id] if lossless_turn_id else [],
+        "native_turn_id": native_turn_id,
+        "lossless_turn_id": lossless_turn_id,
+        "native": _compact_side(native),
+        "lossless": _compact_side(lossless),
+        "last_user_preview": _preview(((preferred.get("qa") or {}).get("user") or "")),
+        "assistant_preview": _preview(str((alt.get("qa") or {}).get("assistant") or "")),
+        "message_diff_count": len(detail["message_diffs"]),
+        "tool_diff_count": len(detail["tool_diffs"]),
+        "param_diff_count": len(detail["param_diffs"]),
+    }
+
+
+def _side_details_by_turn(
+    turns: dict[str, dict[str, Path | None]],
+    source: str,
+) -> dict[str, dict[str, Any]]:
+    return {
+        turn_id: _side_detail(turn, source)
+        for turn_id, turn in sorted(turns.items())
+        if turn is not None
+    }
+
+
+def _question_groups(
+    details_by_turn: dict[str, dict[str, Any]],
+) -> list[dict[str, Any]]:
+    groups: list[dict[str, Any]] = []
+    for turn_id, detail in sorted(details_by_turn.items()):
+        key, question = _turn_question(detail, turn_id)
+        if groups and groups[-1]["key"] == key:
+            groups[-1]["turn_ids"].append(turn_id)
+            groups[-1]["details"].append(detail)
+            if question:
+                groups[-1]["question"] = question
+            continue
+        groups.append(
+            {
+                "key": key,
+                "question": question,
+                "turn_ids": [turn_id],
+                "details": [detail],
+            }
+        )
+    return groups
+
+
+def _align_question_groups(
+    native_details: dict[str, dict[str, Any]],
+    lossless_details: dict[str, dict[str, Any]],
+) -> list[tuple[dict[str, Any] | None, dict[str, Any] | None]]:
+    native_groups = _question_groups(native_details)
+    lossless_groups = _question_groups(lossless_details)
+    matcher = difflib.SequenceMatcher(
+        a=[group["key"] for group in native_groups],
+        b=[group["key"] for group in lossless_groups],
+        autojunk=False,
+    )
+    aligned: list[tuple[dict[str, Any] | None, dict[str, Any] | None]] = []
+    for tag, i1, i2, j1, j2 in matcher.get_opcodes():
+        if tag == "equal":
+            for native_group, lossless_group in zip(
+                native_groups[i1:i2], lossless_groups[j1:j2]
+            ):
+                aligned.append((native_group, lossless_group))
+        elif tag == "delete":
+            for native_group in native_groups[i1:i2]:
+                aligned.append((native_group, None))
+        elif tag == "insert":
+            for lossless_group in lossless_groups[j1:j2]:
+                aligned.append((None, lossless_group))
+        elif tag == "replace":
+            native_slice = native_groups[i1:i2]
+            lossless_slice = lossless_groups[j1:j2]
+            overlap = min(len(native_slice), len(lossless_slice))
+            for index in range(overlap):
+                aligned.append((native_slice[index], lossless_slice[index]))
+            for native_group in native_slice[overlap:]:
+                aligned.append((native_group, None))
+            for lossless_group in lossless_slice[overlap:]:
+                aligned.append((None, lossless_group))
+    return aligned
+
+
+def _group_last_detail(group: dict[str, Any] | None) -> dict[str, Any] | None:
+    if not group:
+        return None
+    details = group.get("details") or []
+    return details[-1] if details else None
+
+
+def _group_question(group: dict[str, Any] | None) -> str:
+    return str((group or {}).get("question") or "")
+
+
+def _aligned_turn_summary(
+    index: int,
+    native_group: dict[str, Any] | None,
+    lossless_group: dict[str, Any] | None,
+) -> dict[str, Any]:
+    native = _group_last_detail(native_group)
+    lossless = _group_last_detail(lossless_group)
+    detail = _compare_details(native, lossless)
+    preferred_question = _user_question_text(
+        _group_question(native_group) or _group_question(lossless_group)
+    )
+    assistant = ((lossless or native or {}).get("qa") or {}).get("assistant", "")
+    native_turn_ids = list((native_group or {}).get("turn_ids") or [])
+    lossless_turn_ids = list((lossless_group or {}).get("turn_ids") or [])
+    return {
+        "turn_id": f"question-{index:03d}",
+        "alignment": "user-question",
+        "paired": native is not None and lossless is not None,
+        "native_turn_ids": native_turn_ids,
+        "lossless_turn_ids": lossless_turn_ids,
+        "native_turn_id": native_turn_ids[-1] if native_turn_ids else None,
+        "lossless_turn_id": lossless_turn_ids[-1] if lossless_turn_ids else None,
+        "native": _compact_side(native),
+        "lossless": _compact_side(lossless),
+        "last_user_preview": _preview(preferred_question),
+        "assistant_preview": _preview(str(assistant)),
+        "message_diff_count": len(detail["message_diffs"]),
+        "tool_diff_count": len(detail["tool_diffs"]),
+        "param_diff_count": len(detail["param_diffs"]),
     }
 
 
@@ -349,15 +593,133 @@ def _compact_side(detail: dict[str, Any] | None) -> dict[str, Any] | None:
 
 def get_turn_compare(compare_root: Path, session_name: str, turn_id: str) -> dict[str, Any]:
     native_dir, lossless_dir = _side_dirs(compare_root, session_name)
-    native_turn = _turn_paths(native_dir).get(turn_id)
-    lossless_turn = _turn_paths(lossless_dir).get(turn_id)
-    native = _side_detail(native_turn, NATIVE_SOURCE) if native_turn else None
-    lossless = _side_detail(lossless_turn, LOSSLESS_SOURCE) if lossless_turn else None
+    native_turns = _turn_paths(native_dir)
+    lossless_turns = _turn_paths(lossless_dir)
+    if turn_id == "final-context":
+        native_final_turn_id, native = _final_side_detail(native_turns, NATIVE_SOURCE)
+        lossless_final_turn_id, lossless = _final_side_detail(
+            lossless_turns, LOSSLESS_SOURCE
+        )
+        native_turn_ids = [native_final_turn_id] if native_final_turn_id else []
+        lossless_turn_ids = [lossless_final_turn_id] if lossless_final_turn_id else []
+        alignment = "final-context"
+        return _turn_compare_payload(
+            session_name,
+            turn_id,
+            alignment,
+            native_turn_ids,
+            lossless_turn_ids,
+            native,
+            lossless,
+        )
+
+    native_turn = native_turns.get(turn_id)
+    lossless_turn = lossless_turns.get(turn_id)
+    native_turn_ids: list[str] = [turn_id] if native_turn else []
+    lossless_turn_ids: list[str] = [turn_id] if lossless_turn else []
+    if native_turn is not None or lossless_turn is not None:
+        native = _side_detail(native_turn, NATIVE_SOURCE) if native_turn else None
+        lossless = _side_detail(lossless_turn, LOSSLESS_SOURCE) if lossless_turn else None
+        alignment = "turn"
+    else:
+        native_details = _side_details_by_turn(native_turns, NATIVE_SOURCE)
+        lossless_details = _side_details_by_turn(lossless_turns, LOSSLESS_SOURCE)
+        native_group, lossless_group = _resolve_aligned_question_group(
+            turn_id, native_details, lossless_details
+        )
+        native = _group_last_detail(native_group)
+        lossless = _group_last_detail(lossless_group)
+        native_turn_ids = list((native_group or {}).get("turn_ids") or [])
+        lossless_turn_ids = list((lossless_group or {}).get("turn_ids") or [])
+        alignment = "user-question"
+    return _turn_compare_payload(
+        session_name,
+        turn_id,
+        alignment,
+        native_turn_ids,
+        lossless_turn_ids,
+        native,
+        lossless,
+    )
+
+
+def _final_question_compare_payload(
+    session_name: str,
+    turn_id: str,
+    native_turn_id: str | None,
+    native: dict[str, Any] | None,
+    lossless_turn_id: str | None,
+    lossless: dict[str, Any] | None,
+) -> dict[str, Any] | None:
+    try:
+        index = int(turn_id.removeprefix("question-")) - 1
+    except ValueError:
+        return None
+    rows = _question_rows(
+        (native or {}).get("messages", []),
+        (lossless or {}).get("messages", []),
+    )
+    if index < 0 or index >= len(rows):
+        return None
+    row = rows[index]
+    native_detail = _detail_for_question_block(native, row.get("native_messages") or [])
+    lossless_detail = _detail_for_question_block(lossless, row.get("lossless_messages") or [])
+    payload = _turn_compare_payload(
+        session_name,
+        turn_id,
+        "user-question",
+        [native_turn_id] if native_turn_id else [],
+        [lossless_turn_id] if lossless_turn_id else [],
+        native_detail,
+        lossless_detail,
+    )
+    payload["question_rows"] = [row]
+    return payload
+
+
+def _detail_for_question_block(
+    detail: dict[str, Any] | None,
+    messages: list[dict[str, Any]],
+) -> dict[str, Any] | None:
+    if detail is None:
+        return None
+    narrowed = dict(detail)
+    narrowed["messages"] = messages
+    narrowed["params"] = dict(detail.get("params") or {})
+    narrowed["params"]["messages_count"] = len(messages)
+    narrowed["qa"] = {
+        "user": _last_user(messages),
+        "assistant": _last_assistant(messages),
+    }
+    return narrowed
+
+
+def _last_assistant(messages: list[dict[str, Any]]) -> str:
+    for message in reversed(messages):
+        if message.get("role") == "assistant":
+            return str(message.get("content") or "")
+    return ""
+
+
+def _turn_compare_payload(
+    session_name: str,
+    turn_id: str,
+    alignment: str,
+    native_turn_ids: list[str],
+    lossless_turn_ids: list[str],
+    native: dict[str, Any] | None,
+    lossless: dict[str, Any] | None,
+) -> dict[str, Any]:
     compare = _compare_details(native, lossless)
     summary = _diff_summary(native, lossless, compare)
     return {
         "session": session_name,
         "turn_id": turn_id,
+        "alignment": alignment,
+        "native_turn_ids": native_turn_ids,
+        "lossless_turn_ids": lossless_turn_ids,
+        "native_turn_id": native_turn_ids[-1] if native_turn_ids else None,
+        "lossless_turn_id": lossless_turn_ids[-1] if lossless_turn_ids else None,
         "native_detail": native,
         "lossless_detail": lossless,
         "qa": {
@@ -369,6 +731,10 @@ def get_turn_compare(compare_root: Path, session_name: str, turn_id: str) -> dic
             (native or {}).get("messages", []),
             (lossless or {}).get("messages", []),
         ),
+        "question_rows": _question_rows(
+            (native or {}).get("messages", []),
+            (lossless or {}).get("messages", []),
+        ),
         "message_diffs": compare["message_diffs"],
         "tool_diffs": compare["tool_diffs"],
         "param_diffs": compare["param_diffs"],
@@ -377,6 +743,97 @@ def get_turn_compare(compare_root: Path, session_name: str, turn_id: str) -> dic
             "lossless": (lossless or {}).get("raw"),
         },
     }
+
+
+def _question_rows(
+    native_messages: list[dict[str, Any]], lossless_messages: list[dict[str, Any]]
+) -> list[dict[str, Any]]:
+    native_blocks = _message_question_blocks(_message_summaries(native_messages))
+    lossless_blocks = _message_question_blocks(_message_summaries(lossless_messages))
+    matcher = difflib.SequenceMatcher(
+        a=[block["key"] for block in native_blocks],
+        b=[block["key"] for block in lossless_blocks],
+        autojunk=False,
+    )
+    rows: list[dict[str, Any]] = []
+    for tag, i1, i2, j1, j2 in matcher.get_opcodes():
+        if tag == "equal":
+            for native_block, lossless_block in zip(
+                native_blocks[i1:i2], lossless_blocks[j1:j2]
+            ):
+                rows.append(_question_row("equal", native_block, lossless_block))
+        elif tag == "delete":
+            for native_block in native_blocks[i1:i2]:
+                rows.append(_question_row("delete", native_block, None))
+        elif tag == "insert":
+            for lossless_block in lossless_blocks[j1:j2]:
+                rows.append(_question_row("insert", None, lossless_block))
+        elif tag == "replace":
+            for native_block in native_blocks[i1:i2]:
+                rows.append(_question_row("delete", native_block, None))
+            for lossless_block in lossless_blocks[j1:j2]:
+                rows.append(_question_row("insert", None, lossless_block))
+    return rows
+
+
+def _question_row(
+    kind: str,
+    native_block: dict[str, Any] | None,
+    lossless_block: dict[str, Any] | None,
+) -> dict[str, Any]:
+    native_messages = list((native_block or {}).get("messages") or [])
+    lossless_messages = list((lossless_block or {}).get("messages") or [])
+    native_user = _first_user_summary(native_messages)
+    lossless_user = _first_user_summary(lossless_messages)
+    question = (
+        _user_question_text(native_user.text)
+        if native_user is not None
+        else _user_question_text(lossless_user.text)
+        if lossless_user is not None
+        else "System / prelude"
+    )
+    native_index = native_user.index if native_user is not None else None
+    lossless_index = lossless_user.index if lossless_user is not None else None
+    return {
+        "row_id": f"question:{native_index if native_index is not None else '-'}:{lossless_index if lossless_index is not None else '-'}",
+        "kind": kind,
+        "question": question,
+        "native_user_index": native_index,
+        "lossless_user_index": lossless_index,
+        "native_messages": [_message_summary_dict(message) for message in native_messages],
+        "lossless_messages": [_message_summary_dict(message) for message in lossless_messages],
+        "message_rows": _message_rows_for_matched_question_block(
+            native_messages, lossless_messages
+        ),
+        "native_message_count": len(native_messages),
+        "lossless_message_count": len(lossless_messages),
+    }
+
+
+def _first_user_summary(messages: list[MessageSummary]) -> MessageSummary | None:
+    return next((message for message in messages if message.role == "user"), None)
+
+
+def _resolve_aligned_question_group(
+    alignment_id: str,
+    native_details: dict[str, dict[str, Any]],
+    lossless_details: dict[str, dict[str, Any]],
+) -> tuple[dict[str, Any] | None, dict[str, Any] | None]:
+    groups = _align_question_groups(native_details, lossless_details)
+    if alignment_id.startswith("question-"):
+        try:
+            index = int(alignment_id.removeprefix("question-")) - 1
+        except ValueError:
+            index = -1
+        if 0 <= index < len(groups):
+            return groups[index]
+
+    for native_group, lossless_group in groups:
+        native_ids = set((native_group or {}).get("turn_ids") or [])
+        lossless_ids = set((lossless_group or {}).get("turn_ids") or [])
+        if alignment_id in native_ids or alignment_id in lossless_ids:
+            return native_group, lossless_group
+    return None, None
 
 
 def _diff_summary(
@@ -469,39 +926,141 @@ def _message_rows(
 ) -> list[dict[str, Any]]:
     native_summaries = _message_summaries(native_messages)
     lossless_summaries = _message_summaries(lossless_messages)
+    return _message_rows_by_user_question(native_summaries, lossless_summaries)
+
+
+def _message_rows_by_user_question(
+    native_messages: list[MessageSummary],
+    lossless_messages: list[MessageSummary],
+) -> list[dict[str, Any]]:
+    native_blocks = _message_question_blocks(native_messages)
+    lossless_blocks = _message_question_blocks(lossless_messages)
     matcher = difflib.SequenceMatcher(
-        a=[_message_signature(message) for message in native_summaries],
-        b=[_message_signature(message) for message in lossless_summaries],
+        a=[block["key"] for block in native_blocks],
+        b=[block["key"] for block in lossless_blocks],
+        autojunk=False,
+    )
+    rows: list[dict[str, Any]] = []
+    for tag, i1, i2, j1, j2 in matcher.get_opcodes():
+        if tag == "equal":
+            for native_block, lossless_block in zip(
+                native_blocks[i1:i2], lossless_blocks[j1:j2]
+            ):
+                rows.extend(
+                    _message_rows_for_matched_question_block(
+                        native_block["messages"], lossless_block["messages"]
+                    )
+                )
+        elif tag == "delete":
+            for native_block in native_blocks[i1:i2]:
+                rows.extend(
+                    _message_row("delete", native_message, None)
+                    for native_message in native_block["messages"]
+                )
+        elif tag == "insert":
+            for lossless_block in lossless_blocks[j1:j2]:
+                rows.extend(
+                    _message_row("insert", None, lossless_message)
+                    for lossless_message in lossless_block["messages"]
+                )
+        elif tag == "replace":
+            for native_block in native_blocks[i1:i2]:
+                rows.extend(
+                    _message_row("delete", native_message, None)
+                    for native_message in native_block["messages"]
+                )
+            for lossless_block in lossless_blocks[j1:j2]:
+                rows.extend(
+                    _message_row("insert", None, lossless_message)
+                    for lossless_message in lossless_block["messages"]
+                )
+    return rows
+
+
+def _message_question_blocks(messages: list[MessageSummary]) -> list[dict[str, Any]]:
+    blocks: list[dict[str, Any]] = []
+    current: dict[str, Any] | None = None
+    prelude: dict[str, Any] | None = None
+
+    for message in messages:
+        if message.role == "user":
+            key = f"user:{_question_key(message.text)}"
+            if current is not None and current["key"] == key:
+                continue
+            current = {
+                "key": key,
+                "messages": [message],
+            }
+            blocks.append(current)
+            continue
+
+        if current is not None:
+            current["messages"].append(message)
+            continue
+
+        if prelude is None:
+            prelude = {"key": "__prelude__", "messages": []}
+            blocks.append(prelude)
+        prelude["messages"].append(message)
+
+    return blocks
+
+
+def _message_rows_for_matched_question_block(
+    native_messages: list[MessageSummary],
+    lossless_messages: list[MessageSummary],
+) -> list[dict[str, Any]]:
+    if not native_messages:
+        return [_message_row("insert", None, message) for message in lossless_messages]
+    if not lossless_messages:
+        return [_message_row("delete", message, None) for message in native_messages]
+
+    rows = [_message_row_for_same_question_anchor(native_messages[0], lossless_messages[0])]
+    rows.extend(_message_replace_rows_by_role(native_messages[1:], lossless_messages[1:]))
+    return rows
+
+
+def _message_row_for_same_question_anchor(
+    native_message: MessageSummary,
+    lossless_message: MessageSummary,
+) -> dict[str, Any]:
+    if native_message.role == "user" and lossless_message.role == "user":
+        kind = (
+            "equal"
+            if _question_key(native_message.text) == _question_key(lossless_message.text)
+            else "replace"
+        )
+    else:
+        kind = "equal" if _canonical(native_message.text) == _canonical(lossless_message.text) else "replace"
+    return _message_row(kind, native_message, lossless_message)
+
+
+def _message_replace_rows_by_role(
+    native_messages: list[MessageSummary],
+    lossless_messages: list[MessageSummary],
+) -> list[dict[str, Any]]:
+    matcher = difflib.SequenceMatcher(
+        a=[message.role for message in native_messages],
+        b=[message.role for message in lossless_messages],
         autojunk=False,
     )
     rows: list[dict[str, Any]] = []
     for tag, i1, i2, j1, j2 in matcher.get_opcodes():
         if tag == "equal":
             for native_message, lossless_message in zip(
-                native_summaries[i1:i2], lossless_summaries[j1:j2]
+                native_messages[i1:i2], lossless_messages[j1:j2]
             ):
-                rows.append(
-                    _message_row("equal", native_message, lossless_message)
-                )
+                rows.append(_message_row("replace", native_message, lossless_message))
         elif tag == "delete":
-            for native_message in native_summaries[i1:i2]:
+            for native_message in native_messages[i1:i2]:
                 rows.append(_message_row("delete", native_message, None))
         elif tag == "insert":
-            for lossless_message in lossless_summaries[j1:j2]:
+            for lossless_message in lossless_messages[j1:j2]:
                 rows.append(_message_row("insert", None, lossless_message))
         elif tag == "replace":
-            native_slice = native_summaries[i1:i2]
-            lossless_slice = lossless_summaries[j1:j2]
-            overlap = min(len(native_slice), len(lossless_slice))
-            for index in range(overlap):
-                rows.append(
-                    _message_row(
-                        "replace", native_slice[index], lossless_slice[index]
-                    )
-                )
-            for native_message in native_slice[overlap:]:
+            for native_message in native_messages[i1:i2]:
                 rows.append(_message_row("delete", native_message, None))
-            for lossless_message in lossless_slice[overlap:]:
+            for lossless_message in lossless_messages[j1:j2]:
                 rows.append(_message_row("insert", None, lossless_message))
     return rows
 
@@ -511,16 +1070,31 @@ def _message_row(
     native: MessageSummary | None,
     lossless: MessageSummary | None,
 ) -> dict[str, Any]:
+    native_index = native.index if native is not None else None
+    lossless_index = lossless.index if lossless is not None else None
     row: dict[str, Any] = {
+        "row_id": f"{kind}:{native_index if native_index is not None else '-'}:{lossless_index if lossless_index is not None else '-'}",
         "kind": kind,
+        "status": kind,
         "role": (native or lossless).role if (native or lossless) else "unknown",
+        "native_index": native_index,
+        "lossless_index": lossless_index,
+        "native_length": native.length if native is not None else 0,
+        "lossless_length": lossless.length if lossless is not None else 0,
+        "preview": (lossless or native).preview if (native or lossless) else "",
     }
     if native is not None:
         row["native"] = _message_summary_dict(native)
     if lossless is not None:
         row["lossless"] = _message_summary_dict(lossless)
-    if native is not None and lossless is not None and kind != "equal":
-        row["text_diff"] = _inline_text_diff(native.text, lossless.text)
+    row["text_diff"] = _inline_text_diff(
+        native.text if native is not None else "",
+        lossless.text if lossless is not None else "",
+    )
+    row["text_diff_pairs"] = _paired_text_diff(
+        native.text if native is not None else "",
+        lossless.text if lossless is not None else "",
+    )
     return row
 
 
@@ -542,12 +1116,69 @@ def _message_summary_dict(message: MessageSummary) -> dict[str, Any]:
 
 def _inline_text_diff(left: str, right: str) -> list[dict[str, str]]:
     result: list[dict[str, str]] = []
-    for line in difflib.ndiff(left.splitlines() or [left], right.splitlines() or [right]):
+    left_lines = left.splitlines() if left else []
+    right_lines = right.splitlines() if right else []
+    if left and not left_lines:
+        left_lines = [left]
+    if right and not right_lines:
+        right_lines = [right]
+    for line in difflib.ndiff(left_lines, right_lines):
         if line.startswith("- "):
             result.append({"kind": "removed", "text": line[2:]})
         elif line.startswith("+ "):
             result.append({"kind": "added", "text": line[2:]})
-    return result[:40]
+        elif line.startswith("  "):
+            result.append({"kind": "equal", "text": line[2:]})
+    return result
+
+
+def _text_lines(value: str) -> list[str]:
+    lines = value.splitlines() if value else []
+    if value and not lines:
+        return [value]
+    return lines
+
+
+def _paired_text_diff(left: str, right: str) -> list[dict[str, Any]]:
+    left_lines = _text_lines(left)
+    right_lines = _text_lines(right)
+    matcher = difflib.SequenceMatcher(a=left_lines, b=right_lines, autojunk=False)
+    pairs: list[dict[str, Any]] = []
+
+    def append_pair(
+        native_text: str = "",
+        lossless_text: str = "",
+        native_kind: str = "blank",
+        lossless_kind: str = "blank",
+    ) -> None:
+        pairs.append(
+            {
+                "native": {"kind": native_kind, "text": native_text},
+                "lossless": {"kind": lossless_kind, "text": lossless_text},
+            }
+        )
+
+    for tag, i1, i2, j1, j2 in matcher.get_opcodes():
+        if tag == "equal":
+            for native_line, lossless_line in zip(left_lines[i1:i2], right_lines[j1:j2]):
+                append_pair(native_line, lossless_line, "equal", "equal")
+        elif tag == "delete":
+            for native_line in left_lines[i1:i2]:
+                append_pair(native_line, "", "removed", "blank")
+        elif tag == "insert":
+            for lossless_line in right_lines[j1:j2]:
+                append_pair("", lossless_line, "blank", "added")
+        elif tag == "replace":
+            native_slice = left_lines[i1:i2]
+            lossless_slice = right_lines[j1:j2]
+            overlap = min(len(native_slice), len(lossless_slice))
+            for index in range(overlap):
+                append_pair(native_slice[index], lossless_slice[index], "removed", "added")
+            for native_line in native_slice[overlap:]:
+                append_pair(native_line, "", "removed", "blank")
+            for lossless_line in lossless_slice[overlap:]:
+                append_pair("", lossless_line, "blank", "added")
+    return pairs
 
 
 def _tool_name(tool: Any, index: int) -> str:

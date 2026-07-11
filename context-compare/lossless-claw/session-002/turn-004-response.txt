@@ -1,0 +1,28 @@
+{
+  "id": "173804f6-bdf0-447d-99c7-b46fcedb5ade",
+  "object": "chat.completion",
+  "created": 1780577464,
+  "model": "deepseek-v4-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "几个不同价位里口碑不错的：\n\n---\n\n### 🏨 性价比之选\n\n**经济型（300-500/晚）**\n- **全季酒店（湖滨店）** — 龙翔桥地铁口，干净标准，步行到湖边5分钟\n- **汉庭（延安路店）** — 位置无敌，价格最亲民，周六约280-350\n\n**中档（500-800/晚）**\n- **杭州仁和饭店** — 就在湖滨路上，正对西湖，老牌酒店翻新过\n- **亚朵（武林广场/西湖店）** — 服务好，设计在线，离湖边走路10分钟\n\n**特色民宿（400-700/晚）**\n- **满觉陇区域**的民宿群 — 满陇桂雨附近，半山上，安静有院子，打车到苏堤5分钟\n- 比如 **山也HILL**、**留白** 这类，适合住一晚的情调\n\n---\n\n### 💡 小提醒\n- 周六晚价格通常比平时贵30%-50%，**早点订**\n- 想省预算可以住 **定安路/龙翔桥** 地铁站沿线往南1-2站，便宜不少，地铁到湖边也就多5分钟\n- 别被路边拉客的\"西湖边上特价房\"骗了，大多条件差\n\n需要帮你查查具体哪家还有空房吗？"
+      },
+      "finish_reason": "stop",
+      "logprobs": null
+    }
+  ],
+  "system_fingerprint": "fp_8b330d02d0_prod0820_fp8_kvcache_20260402",
+  "usage": {
+    "prompt_tokens": 23601,
+    "completion_tokens": 307,
+    "total_tokens": 23908,
+    "prompt_tokens_details": {
+      "cached_tokens": 23168
+    },
+    "prompt_cache_hit_tokens": 23168,
+    "prompt_cache_miss_tokens": 433
+  }
+}

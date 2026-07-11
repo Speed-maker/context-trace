@@ -62,11 +62,59 @@
       gap: 1px;
       background: var(--line);
     }
+    .app.focused {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .app.focused .column {
+      display: none;
+    }
+    .app.focused .main {
+      padding: 12px;
+    }
+    .app.session-collapsed {
+      grid-template-columns: 46px 320px minmax(0, 1fr);
+    }
+    .app.turn-collapsed {
+      grid-template-columns: 260px 46px minmax(0, 1fr);
+    }
+    .app.session-collapsed.turn-collapsed {
+      grid-template-columns: 46px 46px minmax(0, 1fr);
+    }
 
     .column, .main {
       background: var(--bg);
       min-height: 0;
       overflow: auto;
+    }
+    .column {
+      position: relative;
+    }
+    .column-content {
+      min-height: 100%;
+    }
+    .column-rail {
+      display: none;
+      height: 100%;
+      width: 46px;
+      align-items: center;
+      justify-content: center;
+      background: var(--panel);
+      border-right: 1px solid var(--line);
+    }
+    .rail-button {
+      writing-mode: vertical-rl;
+      min-height: 120px;
+      padding: 10px 7px;
+      font-weight: 700;
+      letter-spacing: 0;
+    }
+    .app.session-collapsed .session-column .column-content,
+    .app.turn-collapsed .turn-column .column-content {
+      display: none;
+    }
+    .app.session-collapsed .session-column .column-rail,
+    .app.turn-collapsed .turn-column .column-rail {
+      display: flex;
     }
 
     .column-header {
@@ -76,6 +124,20 @@
       padding: 14px;
       background: var(--panel);
       border-bottom: 1px solid var(--line);
+    }
+    .column-title-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .icon-button {
+      width: 30px;
+      height: 30px;
+      display: inline-grid;
+      place-items: center;
+      padding: 0;
+      font-weight: 800;
     }
 
     .list { padding: 10px; display: grid; gap: 8px; }
@@ -167,6 +229,23 @@
       grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
       gap: 12px;
     }
+    details.qa-details {
+      margin-bottom: 14px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .qa-summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .qa-summary-title {
+      display: grid;
+      gap: 3px;
+    }
 
     .panel {
       background: var(--panel);
@@ -217,12 +296,19 @@
     }
     .tab.active { background: var(--blue); border-color: var(--blue); color: white; }
     .tab-content { padding: 12px; }
+    .app.focused .tab-content { padding: 10px 12px 12px; }
     .tab-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
       margin-bottom: 10px;
+    }
+    .tab-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
     }
 
     .diff-list { display: grid; gap: 10px; }
@@ -278,12 +364,130 @@
       border-radius: 5px;
       padding: 6px 8px;
       white-space: pre-wrap;
+      overflow-wrap: anywhere;
       line-height: 1.45;
       font-family: Consolas, "Cascadia Mono", monospace;
       font-size: 12px;
     }
     .diff-line.added { background: var(--green-soft); color: #14532d; }
     .diff-line.removed { background: var(--red-soft); color: #7f1d1d; }
+    .diff-line.equal { background: #f8fafc; color: #334155; }
+    .diff-line.blank {
+      min-height: 28px;
+      background: #f8fafc;
+      color: transparent;
+      border: 1px dashed #e2e8f0;
+    }
+
+    .context-diff {
+      display: grid;
+      gap: 10px;
+    }
+    .nested-context-diff {
+      gap: 8px;
+    }
+    .context-diff-head {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 12px;
+    }
+    .context-side-title {
+      position: sticky;
+      top: 0;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 10px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fbfcff;
+      font-weight: 800;
+    }
+    .context-row {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: white;
+      min-width: 0;
+      overflow: hidden;
+    }
+    .context-row.insert { border-color: #86efac; }
+    .context-row.delete { border-color: #fca5a5; }
+    .context-row.replace { border-color: #facc15; }
+    .message-head {
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--line);
+      background: #fbfcff;
+    }
+    .message-head.empty-side {
+      background: #f8fafc;
+      color: var(--muted);
+    }
+    .context-row-head {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+    .context-row-head .message-head:first-child {
+      border-right: 1px solid var(--line);
+    }
+    .message-title {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+      font-weight: 800;
+    }
+    .message-title span:last-child {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .message-body {
+      display: grid;
+      gap: 4px;
+      padding: 8px;
+      max-height: 520px;
+      overflow: auto;
+    }
+    .context-row-body {
+      display: grid;
+      gap: 4px;
+      padding: 8px;
+      max-height: 520px;
+      overflow: auto;
+    }
+    .diff-pair-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 12px;
+      align-items: stretch;
+    }
+    .question-side {
+      display: grid;
+      align-content: start;
+      gap: 8px;
+      min-width: 0;
+    }
+    .question-message {
+      display: grid;
+      gap: 4px;
+      min-width: 0;
+    }
+    .app.focused .message-body {
+      max-height: none;
+    }
+    .app.focused .context-row-body {
+      max-height: none;
+    }
+    .app.focused .workbench {
+      margin-top: 8px;
+    }
 
     .tool-summary {
       display: grid;
@@ -343,8 +547,12 @@
     }
     @media (max-width: 1100px) {
       .app { grid-template-columns: 220px minmax(0, 1fr); }
+      .app.focused { grid-template-columns: minmax(0, 1fr); }
       .turn-column { display: none; }
-      .compare-grid, .side-by-side { grid-template-columns: 1fr; }
+      .app.session-collapsed { grid-template-columns: 46px minmax(0, 1fr); }
+      .app.session-collapsed.turn-collapsed { grid-template-columns: 46px minmax(0, 1fr); }
+      .compare-grid, .side-by-side, .context-diff-head, .context-row-head, .diff-pair-row { grid-template-columns: 1fr; }
+      .context-row-head .message-head:first-child { border-right: 0; }
       .message-row { grid-template-columns: 74px 82px minmax(0, 1fr); }
       .length-pair { display: none; }
     }
@@ -359,21 +567,37 @@
     <button id="refresh">刷新</button>
   </header>
 
-  <div class="app">
-    <aside class="column">
-      <div class="column-header">
-        <h2>Session</h2>
-        <div class="meta">按归档目录分组</div>
+  <div id="app" class="app">
+    <aside class="column session-column">
+      <div class="column-rail">
+        <button class="rail-button" onclick="toggleSidebar('session')" title="展开 Session">Session ›</button>
       </div>
-      <div id="sessions" class="list"></div>
+      <div class="column-content">
+        <div class="column-header">
+          <div class="column-title-row">
+            <h2>Session</h2>
+            <button class="icon-button" onclick="toggleSidebar('session')" title="折叠 Session">‹</button>
+          </div>
+          <div class="meta">按归档目录分组</div>
+        </div>
+        <div id="sessions" class="list"></div>
+      </div>
     </aside>
 
     <aside class="column turn-column">
-      <div class="column-header">
-        <h2>Turn</h2>
-        <div id="sessionMeta" class="meta">选择一个 session</div>
+      <div class="column-rail">
+        <button class="rail-button" onclick="toggleSidebar('turn')" title="展开 Turn">Turn ›</button>
       </div>
-      <div id="turns" class="list"></div>
+      <div class="column-content">
+        <div class="column-header">
+          <div class="column-title-row">
+            <h2>Turn</h2>
+            <button class="icon-button" onclick="toggleSidebar('turn')" title="折叠 Turn">‹</button>
+          </div>
+          <div id="sessionMeta" class="meta">选择一个 session</div>
+        </div>
+        <div id="turns" class="list"></div>
+      </div>
     </aside>
 
     <main class="main">
@@ -391,6 +615,9 @@
       tab: "messages",
       showAllMessages: false,
       activeMessageIndex: 0,
+      focused: false,
+      sessionCollapsed: false,
+      turnCollapsed: false,
     };
 
     const $ = (id) => document.getElementById(id);
@@ -471,6 +698,7 @@
     function renderTurns() {
       $("turns").innerHTML = state.turns.map((t) => `<button class="item ${state.turn === t.turn_id ? "active" : ""}" onclick="selectTurn('${esc(t.turn_id)}')">
         <div class="item-title">${esc(t.turn_id)}</div>
+        <div class="meta">${esc(turnPairLabel(t))}</div>
         <div class="chips">
           <span class="chip ${t.paired ? "ok" : "bad"}">${t.paired ? "paired" : "missing side"}</span>
           <span class="chip">M ${t.message_diff_count}</span>
@@ -481,14 +709,39 @@
       </button>`).join("");
     }
 
+    function turnPairLabel(turn) {
+      const nativeIds = turn.native_turn_ids || (turn.native_turn_id ? [turn.native_turn_id] : []);
+      const losslessIds = turn.lossless_turn_ids || (turn.lossless_turn_id ? [turn.lossless_turn_id] : []);
+      const nativeLabel = nativeIds.length ? nativeIds.join(",") : "-";
+      const losslessLabel = losslessIds.length ? losslessIds.join(",") : "-";
+      return `native ${nativeLabel} · lossless ${losslessLabel}`;
+    }
+
     function renderDetail() {
       const d = state.detail;
+      applyAppClasses();
       $("content").className = "";
+      if (state.focused) {
+        state.tab = "messages";
+        $("content").innerHTML = `
+          <div class="toolbar">
+            <div>
+            <h2>${esc(d.session)} / ${esc(d.turn_id)}</h2>
+            <div class="meta">放大模式：最终上下文对比 · ${esc(turnPairLabel(d))}</div>
+            </div>
+            <div class="tab-actions">
+              ${messageToggle((d.message_rows || []).length)}
+              <button onclick="toggleFocus()">退出放大</button>
+            </div>
+          </div>
+          ${renderMessageWorkbench()}`;
+        return;
+      }
       $("content").innerHTML = `
         <div class="toolbar">
           <div>
             <h2>${esc(d.session)} / ${esc(d.turn_id)}</h2>
-            <div class="meta">默认展示当前单轮 turn 的一问一答，差异工作台默认只展示变化项</div>
+            <div class="meta">最终上下文对比 · ${esc(turnPairLabel(d))} · 下方是完整上下文 diff</div>
           </div>
           <div class="chips">
             <span class="chip">messages ${d.message_diffs.length}</span>
@@ -497,10 +750,7 @@
           </div>
         </div>
         ${renderSummary()}
-        <div class="compare-grid">
-          ${sidePanel("OpenClaw Native", d.native_detail)}
-          ${sidePanel("lossless-claw", d.lossless_detail)}
-        </div>
+        ${renderQaDetails(d)}
         <details class="workbench" open>
           <summary>差异工作台</summary>
           <div class="tabs">
@@ -511,6 +761,57 @@
           </div>
           <div class="tab-content">${tabContent()}</div>
         </details>`;
+    }
+
+    function toggleFocus() {
+      state.focused = !state.focused;
+      state.tab = "messages";
+      renderDetail();
+    }
+
+    function toggleSidebar(name) {
+      if (name === "session") state.sessionCollapsed = !state.sessionCollapsed;
+      if (name === "turn") state.turnCollapsed = !state.turnCollapsed;
+      applyAppClasses();
+    }
+
+    function applyAppClasses() {
+      const classes = ["app"];
+      if (state.focused) {
+        classes.push("focused");
+      } else {
+        if (state.sessionCollapsed) classes.push("session-collapsed");
+        if (state.turnCollapsed) classes.push("turn-collapsed");
+      }
+      $("app").className = classes.join(" ");
+    }
+
+    function renderQaDetails(d) {
+      return `<details class="qa-details">
+        <summary>
+          <div class="qa-summary">
+            <div class="qa-summary-title">
+              <span>一问一答摘要</span>
+              <span class="meta">默认折叠，展开后查看当前 turn 的左右问答</span>
+            </div>
+            <div class="chips">
+              ${qaSideChip("OpenClaw Native", d.native_detail)}
+              ${qaSideChip("lossless-claw", d.lossless_detail)}
+            </div>
+          </div>
+        </summary>
+        <div class="panel-body">
+          <div class="compare-grid">
+            ${sidePanel("OpenClaw Native", d.native_detail)}
+            ${sidePanel("lossless-claw", d.lossless_detail)}
+          </div>
+        </div>
+      </details>`;
+    }
+
+    function qaSideChip(label, detail) {
+      if (!detail) return `<span class="chip bad">${esc(label)} missing</span>`;
+      return `<span class="chip">${esc(label)} · ${esc(detail.params.model || "unknown")}</span>`;
     }
 
     function renderSummary() {
@@ -576,64 +877,115 @@
     }
 
     function renderMessageWorkbench() {
-      const rows = state.detail.message_rows || state.detail.message_diffs || [];
+      const rows = state.detail.question_rows || [];
       const visibleRows = state.showAllMessages ? rows : rows.filter((row) => row.kind !== "equal");
-      const activeRow = visibleRows[state.activeMessageIndex] || visibleRows[0];
       if (!visibleRows.length) {
-        return `<div class="tab-head"><div class="meta">Messages 没有发现上下文差异</div>${messageToggle(rows.length)}</div>`;
+        return `<div class="tab-head"><div class="meta">User 问题没有发现上下文差异</div><div class="tab-actions">${messageToggle(rows.length)}<button onclick="toggleFocus()">放大对比</button></div></div>`;
       }
       return `<div class="tab-head">
         <div>
-          <h3>上下文地图</h3>
-          <div class="meta">${state.showAllMessages ? "显示全部 message" : "只显示有差异的 message"}</div>
+          <h3>按 User 问题对齐</h3>
+          <div class="meta">${state.showAllMessages ? "显示全部问题" : "只看差异"} · 共 ${rows.length} 个 user 问题块</div>
         </div>
-        ${messageToggle(rows.length)}
+        <div class="tab-actions">
+          ${messageToggle(rows.length)}
+          <button onclick="toggleFocus()">${state.focused ? "退出放大" : "放大对比"}</button>
+        </div>
       </div>
-      <div class="diff-list">
-        ${visibleRows.map((row, index) => messageRow(row, index)).join("")}
-      </div>
-      ${activeRow ? renderMessageDetail(activeRow) : ""}`;
+      <div class="context-diff">
+        <div class="context-diff-head">
+          <div class="context-side-title">
+            <span>OpenClaw Native</span>
+            <span class="chip">request messages</span>
+          </div>
+          <div class="context-side-title">
+            <span>lossless-claw</span>
+            <span class="chip">request messages</span>
+          </div>
+        </div>
+        ${visibleRows.map((row) => questionRow(row)).join("")}
+      </div>`;
     }
 
     function messageToggle(total) {
-      return `<button onclick="state.showAllMessages=!state.showAllMessages; state.activeMessageIndex=0; renderDetail();">${state.showAllMessages ? "只看差异" : `显示全部 ${total}`}</button>`;
+      return `<button onclick="state.showAllMessages=!state.showAllMessages; state.activeMessageIndex=0; renderDetail();">${state.showAllMessages ? "只看差异" : `显示全部问题 ${total}`}</button>`;
     }
 
-    function messageRow(row, index) {
-      const native = row.native || {};
-      const lossless = row.lossless || {};
-      const role = row.role || native.role || lossless.role || "unknown";
-      const nativeIndex = native.index ?? "-";
-      const losslessIndex = lossless.index ?? "-";
-      const preview = lossless.preview || native.preview || "";
-      return `<button class="diff-card message-row ${row.kind} ${state.activeMessageIndex === index ? "active" : ""}" onclick="state.activeMessageIndex=${index}; renderDetail();">
-        <span class="chip ${kindTone(row.kind)}">${kindLabel(row.kind)}</span>
-        <div class="meta">#${esc(nativeIndex)} -> #${esc(losslessIndex)} · ${esc(role)}</div>
-        <div class="row-main">
-          <div class="row-title">${esc(role)}</div>
-          <div class="row-preview">${esc(preview)}</div>
+    function questionRow(row) {
+      return `<section class="context-row ${esc(row.kind || "")}" id="${esc(row.row_id || "")}">
+        <div class="message-head">
+          <div class="message-title">
+            <span class="chip ${kindTone(row.kind)}">${kindLabel(row.kind)}</span>
+            <span>${esc(row.question || "System / prelude")}</span>
+          </div>
+          <span class="meta">native ${row.native_message_count || 0} · lossless ${row.lossless_message_count || 0}</span>
         </div>
-        <div class="length-pair">
-          <span>native ${native.length ?? 0}</span>
-          <span>lossless ${lossless.length ?? 0}</span>
-        </div>
-      </button>`;
-    }
-
-    function renderMessageDetail(row) {
-      const textDiff = row.text_diff || [];
-      const nativeText = (row.native || {}).content || "";
-      const losslessText = (row.lossless || {}).content || "";
-      return `<section class="diff-detail">
-        <div class="tab-head">
-          <div>
-            <h3>${esc(kindLabel(row.kind))} · ${esc(row.role || "")}</h3>
-            <div class="meta">红色为 native 特有，绿色为 lossless 新增</div>
+        <div class="context-row-body">
+          <div class="context-diff nested-context-diff">
+            ${(row.message_rows || []).map((messageRow) => contextRow(messageRow)).join("")}
           </div>
         </div>
-        ${textDiff.length ? `<div class="inline-diff">${textDiff.map((line) => `<div class="diff-line ${line.kind}">${line.kind === "added" ? "+ " : "- "}${esc(line.text)}</div>`).join("")}</div>` : ""}
-        ${!textDiff.length ? `<div class="side-by-side"><pre>${esc(nativeText)}</pre><pre>${esc(losslessText)}</pre></div>` : ""}
       </section>`;
+    }
+
+    function contextRow(row) {
+      return `<section class="context-row ${esc(row.kind || "")}" id="${esc(row.row_id || "")}">
+        <div class="context-row-head">
+          ${messageHead(row, "native")}
+          ${messageHead(row, "lossless")}
+        </div>
+        <div class="context-row-body">
+          ${diffPairRows(row)}
+        </div>
+      </section>`;
+    }
+
+    function messageHead(row, side) {
+      const message = row[side] || null;
+      const empty = !message;
+      const role = row.role || (message || {}).role || "unknown";
+      const index = side === "native" ? row.native_index : row.lossless_index;
+      const length = side === "native" ? row.native_length : row.lossless_length;
+      return `<div class="message-head ${empty ? "empty-side" : ""}">
+        <div class="message-title">
+          <span class="chip ${kindTone(row.kind)}">${kindLabel(row.kind)}</span>
+          <span>#${esc(index ?? "-")} · ${esc(role)}</span>
+        </div>
+        <span class="meta">${length || 0} chars</span>
+      </div>`;
+    }
+
+    function diffPairRows(row) {
+      const pairs = row.text_diff_pairs || pairedLinesFromLegacyDiff(row.text_diff || []);
+      if (pairs.length) {
+        return pairs.map((pair) => `<div class="diff-pair-row">
+          ${diffPairCell(pair.native)}
+          ${diffPairCell(pair.lossless)}
+        </div>`).join("");
+      }
+      const nativeLines = ((row.native || {}).content || "").split(/\r?\n/);
+      const losslessLines = ((row.lossless || {}).content || "").split(/\r?\n/);
+      const count = Math.max(nativeLines.length, losslessLines.length);
+      return Array.from({ length: count }, (_, index) => `<div class="diff-pair-row">
+        ${diffPairCell({ kind: nativeLines[index] === undefined ? "blank" : "equal", text: nativeLines[index] || "" })}
+        ${diffPairCell({ kind: losslessLines[index] === undefined ? "blank" : "equal", text: losslessLines[index] || "" })}
+      </div>`).join("");
+    }
+
+    function diffPairCell(item) {
+      item = item || { kind: "blank", text: "" };
+      if (item.kind === "blank") {
+        return `<div class="diff-line blank">.</div>`;
+      }
+      const prefix = item.kind === "added" ? "+ " : item.kind === "removed" ? "- " : "  ";
+      return `<div class="diff-line ${item.kind}">${prefix}${esc(item.text)}</div>`;
+    }
+
+    function pairedLinesFromLegacyDiff(lines) {
+      return lines.map((line) => ({
+        native: ["equal", "removed"].includes(line.kind) ? line : { kind: "blank", text: "" },
+        lossless: ["equal", "added"].includes(line.kind) ? line : { kind: "blank", text: "" },
+      }));
     }
 
     function renderToolDiffs() {

@@ -1,0 +1,28 @@
+{
+  "id": "633f8a00-05f3-4ee0-8c67-ad72ada52d44",
+  "object": "chat.completion",
+  "created": 1780577415,
+  "model": "deepseek-v4-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "下周六是 **6月13日（周六）- 6月14日（周日）**，两天杭州行程的话，这些是精华中的精华：\n\n---\n\n### 🗓️ 推荐路线\n\n**Day 1 — 西湖核心 + 市区**\n- **西湖** — 绕湖半圈，推荐路线：断桥 → 白堤 → 孤山 → 苏堤 → 花港观鱼\n- **雷峰塔** — 登塔看西湖全景，傍晚去日落绝美\n- **河坊街/南宋御街** — 晚上逛吃，葱包桧、定胜糕、龙井冰淇淋\n\n**Day 2 — 西溪或灵隐 + 返程**\n\n选 A（自然派）：\n- **灵隐寺** — 清晨去，人少清幽，飞来峰石刻也值得看\n- 下午 **龙井村/九溪十八涧** — 茶园徒步，满眼绿色，非常治愈\n\n选 B（悠闲派）：\n- **西溪湿地** — 坐摇橹船穿行水道，半天刚好\n- 下午回市区吃 **楼外楼/杭州酒家**（东坡肉、西湖醋鱼）\n\n---\n\n### ⚡ 小贴士\n- 六月杭州已经热了，带伞和防晒\n- 西湖边建议共享单车 + 步行结合，开车/打车堵到怀疑人生\n- 如果住一晚，推荐 **满觉陇** 或 **青芝坞** 附近的民宿，离景区近又安静\n\n需要更具体的交通、住宿或者美食推荐吗？"
+      },
+      "finish_reason": "stop",
+      "logprobs": null
+    }
+  ],
+  "system_fingerprint": "fp_8b330d02d0_prod0820_fp8_kvcache_20260402",
+  "usage": {
+    "prompt_tokens": 22247,
+    "completion_tokens": 343,
+    "total_tokens": 22590,
+    "prompt_tokens_details": {
+      "cached_tokens": 21888
+    },
+    "prompt_cache_hit_tokens": 21888,
+    "prompt_cache_miss_tokens": 359
+  }
+}

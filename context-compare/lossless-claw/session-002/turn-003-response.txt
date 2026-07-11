@@ -1,0 +1,28 @@
+{
+  "id": "e251890a-560a-4535-928d-78ca16bc616f",
+  "object": "chat.completion",
+  "created": 1780577452,
+  "model": "deepseek-v4-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "几种方式按推荐排序：\n\n---\n\n**🥇 地铁（最推荐）**\n1号线（湘湖方向）→ 龙翔桥站，约20分钟，6站\n- 出站步行100米就到西湖边（湖滨银泰口）\n- 全程无缝，不用出站换乘\n- 票价¥4-5\n\n**🥈 公交**\n东站西广场坐 **28路** → 少年宫站（断桥附近），约40分钟\n或者 **31路** → 延安路湖滨站，一样40分钟左右\n不堵车还行，周末下午可能堵\n\n**🥉 打车**\n导航写20分钟，实际 **30-50分钟** 浮动\n周末西湖边限行+堵车，容易怀疑人生\n费用约¥25-35\n\n---\n\n**结论：** 下了高铁直接走 **地铁1号线往湘西方向**，龙翔桥站下车，最稳最快。"
+      },
+      "finish_reason": "stop",
+      "logprobs": null
+    }
+  ],
+  "system_fingerprint": "fp_8b330d02d0_prod0820_fp8_kvcache_20260402",
+  "usage": {
+    "prompt_tokens": 23272,
+    "completion_tokens": 201,
+    "total_tokens": 23473,
+    "prompt_tokens_details": {
+      "cached_tokens": 22656
+    },
+    "prompt_cache_hit_tokens": 22656,
+    "prompt_cache_miss_tokens": 616
+  }
+}

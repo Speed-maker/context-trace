@@ -59,20 +59,39 @@ def align_messages(
             for lossless in lossless_messages[j1:j2]:
                 aligned.append(MessageDiff(kind="insert", lossless=lossless))
         elif tag == "replace":
-            native_slice = native_messages[i1:i2]
-            lossless_slice = lossless_messages[j1:j2]
-            overlap = min(len(native_slice), len(lossless_slice))
-            for index in range(overlap):
-                aligned.append(
-                    MessageDiff(
-                        kind="replace",
-                        native=native_slice[index],
-                        lossless=lossless_slice[index],
-                    )
+            aligned.extend(
+                _align_replace_messages_by_role(
+                    native_messages[i1:i2], lossless_messages[j1:j2]
                 )
-            for native in native_slice[overlap:]:
+            )
+    return aligned
+
+
+def _align_replace_messages_by_role(
+    native_messages: list[MessageSummary], lossless_messages: list[MessageSummary]
+) -> list[MessageDiff]:
+    matcher = difflib.SequenceMatcher(
+        a=[message.role for message in native_messages],
+        b=[message.role for message in lossless_messages],
+        autojunk=False,
+    )
+    aligned: list[MessageDiff] = []
+    for tag, i1, i2, j1, j2 in matcher.get_opcodes():
+        if tag == "equal":
+            for native, lossless in zip(
+                native_messages[i1:i2], lossless_messages[j1:j2]
+            ):
+                aligned.append(MessageDiff(kind="replace", native=native, lossless=lossless))
+        elif tag == "delete":
+            for native in native_messages[i1:i2]:
                 aligned.append(MessageDiff(kind="delete", native=native))
-            for lossless in lossless_slice[overlap:]:
+        elif tag == "insert":
+            for lossless in lossless_messages[j1:j2]:
+                aligned.append(MessageDiff(kind="insert", lossless=lossless))
+        elif tag == "replace":
+            for native in native_messages[i1:i2]:
+                aligned.append(MessageDiff(kind="delete", native=native))
+            for lossless in lossless_messages[j1:j2]:
                 aligned.append(MessageDiff(kind="insert", lossless=lossless))
     return aligned
 

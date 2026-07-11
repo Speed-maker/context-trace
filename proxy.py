@@ -235,7 +235,7 @@ def _finish_reason(response_payload) -> str | None:
 
 
 def should_persist_capture(response_payload) -> bool:
-    return _finish_reason(response_payload) != "tool_calls"
+    return True
 
 
 config = load_config()
@@ -301,6 +301,14 @@ async def proxy_request(path: str, request: Request):
         "headers": redact_headers(dict(request.headers)),
         "body": body_json,
     }
+    async with aiofiles.open(req_log_path, mode="w", encoding="utf-8") as f:
+        await f.write(
+            json.dumps(
+                req_log_payload,
+                ensure_ascii=False,
+                indent=2,
+            )
+        )
 
     print(f"[Req] {trace_id} -> {request.method} /{path}")
 
@@ -361,14 +369,6 @@ async def proxy_request(path: str, request: Request):
                 upstream_response.headers.get("content-type"),
             )
             if should_persist_capture(response_payload):
-                async with aiofiles.open(req_log_path, mode="w", encoding="utf-8") as f:
-                    await f.write(
-                        json.dumps(
-                            req_log_payload,
-                            ensure_ascii=False,
-                            indent=2,
-                        )
-                    )
                 async with aiofiles.open(res_log_path, mode="w", encoding="utf-8") as f:
                     await f.write(log_text)
                 print(f"[Saved] {trace_id} -> {req_log_path}, {res_log_path}")

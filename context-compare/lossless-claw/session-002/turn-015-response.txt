@@ -1,0 +1,28 @@
+{
+  "id": "899d1f21-6922-4790-8df4-6845a5c498ef",
+  "object": "chat.completion",
+  "created": 1780577635,
+  "model": "deepseek-v4-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "---\n\n### ✅ 都能，一部手机走杭州\n\n**杭州是全国最早普及乘车码的城市之一，支付宝老家。**\n\n---\n\n### 🚇 地铁\n\n| 方式 | 说明 |\n|---|---|\n| **支付宝** | 首页→出行→地铁→领杭州地铁乘车码，扫码进出站 |\n| **微信** | 搜\"杭州地铁乘车码\"小程序，用法一样 |\n| **银联云闪付** | 也能用 |\n| **NFC** | Apple Pay/samsung pay等直接刷 |\n\n不需要买实体票，全程扫码过闸。\n\n---\n\n### 🚌 公交\n\n**完全通用。** 支付宝同一张码就能刷公交，不用重新领：\n\n- 支付宝 → 出行 → 定位杭州 → 选择\"公交\" → 扫码上车\n- 也能用 **杭州通支付宝公交卡**（在支付宝里开一张，刷码优惠）\n\n**注意：** 地铁码和公交码在支付宝里是两个入口（左上角可切换），但都集成了。\n\n---\n\n### 👀 小贴士\n\n- 用支付宝坐公交是 **先扫码后扣款**，¥2起\n- 杭州公交支持 **分段计费**，下车也刷一次码就行\n- 地铁站内支付宝扫码有时会稍微慢一点（1-2秒），正常现象\n\n反正支付宝在杭州基本 = 交通卡+支付+点菜+门票一条龙，有支付宝就够了。"
+      },
+      "finish_reason": "stop",
+      "logprobs": null
+    }
+  ],
+  "system_fingerprint": "fp_8b330d02d0_prod0820_fp8_kvcache_20260402",
+  "usage": {
+    "prompt_tokens": 28933,
+    "completion_tokens": 304,
+    "total_tokens": 29237,
+    "prompt_tokens_details": {
+      "cached_tokens": 28288
+    },
+    "prompt_cache_hit_tokens": 28288,
+    "prompt_cache_miss_tokens": 645
+  }
+}

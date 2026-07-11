@@ -1,0 +1,28 @@
+{
+  "id": "2d73a4e4-e0ce-4712-ba14-9a79f33e88ce",
+  "object": "chat.completion",
+  "created": 1780577589,
+  "model": "deepseek-v4-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "---\n\n### 🌃 城市阳台灯光秀\n\n**时间：** 每周二、五、六 **19:30** 和 **20:30** 各一场，每场约15分钟\n\n周六去刚好赶上！建议看 **20:30那场**，天完全黑了效果更好。城市阳台的观景平台视野最正，免费。\n\n小提醒：灯光秀是两岸建筑联动的，整条钱江新城沿江建筑群都在闪，站阳台中间位置效果最全。\n\n---\n\n### 🌊 钱塘江大潮\n\n**6月能看到潮，但不是大潮。**\n\n| 时间 | 潮况 |\n|------|------|\n| 农历初一~初三、十五~十八 | **大潮期**（壮观） |\n| 其他时间（包括6月13-14日） | 日常潮汐，**很小** |\n\n**下周六6月13日 = 农历四月廿八**，不在大潮期。能看到潮水涌动，但不会有\"一线潮\"那种震撼效果。\n\n想看真正的大潮，最佳时间是 **农历八月十八（今年大约9月底）**，或者每月农历十五到十八去。城市阳台本身也是观潮点之一，平时也能看到潮水拍岸。\n\n---\n\n所以周六看灯光秀完全没问题，看大潮嘛——这次随缘就好，真要看壮观的那得秋天再来一趟 😄"
+      },
+      "finish_reason": "stop",
+      "logprobs": null
+    }
+  ],
+  "system_fingerprint": "fp_8b330d02d0_prod0820_fp8_kvcache_20260402",
+  "usage": {
+    "prompt_tokens": 27464,
+    "completion_tokens": 292,
+    "total_tokens": 27756,
+    "prompt_tokens_details": {
+      "cached_tokens": 26752
+    },
+    "prompt_cache_hit_tokens": 26752,
+    "prompt_cache_miss_tokens": 712
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "id": "112767a2-0ec2-4c7b-842e-b0770acf027b",
+  "object": "chat.completion",
+  "created": 1780577492,
+  "model": "deepseek-v4-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "杭州人公认的老字号里，片儿川做得地道的主要这几家：\n\n---\n\n### 🏆 最正宗推荐\n\n**🥇 菊英面馆（中山南路店）**\n- 上过《舌尖上的中国》，汤头最鲜\n- 雪菜、笋片、肉片比例讲究，面条筋道\n- 缺点：排队久，饭点等30分钟起步\n- 中山南路368号\n\n**🥈 奎元馆（解放路总店）**\n- 杭州最有名的百年老面馆（创立于1867年）\n- 片儿川是招牌，汤底浓郁，浇头讲究\n- 价格稍贵（¥30+），但环境比菊英好\n- 解放路154号\n\n**🥉 慧娟面馆（望江路店）**\n- 本地人日常吃的选择，不做游客生意\n- 汤头偏清淡不走重口，面条软硬刚好\n- 望江路130号\n\n---\n\n### 💡 点单小贴士\n- **加猪油渣** — 老杭州吃法，香翻倍\n- **加油渣+荷包蛋** — 豪华版，大概¥25-30\n- 第一次吃建议选 **汤面**，拌川是另一种\n- 如果吃过桥的西湖醋鱼不适应，片儿川是稳妥的杭州美味\n\n周末中午去的话，建议 **11点前到**，避开排队高峰。"
+      },
+      "finish_reason": "stop",
+      "logprobs": null
+    }
+  ],
+  "system_fingerprint": "fp_8b330d02d0_prod0820_fp8_kvcache_20260402",
+  "usage": {
+    "prompt_tokens": 24461,
+    "completion_tokens": 314,
+    "total_tokens": 24775,
+    "prompt_tokens_details": {
+      "cached_tokens": 23936
+    },
+    "prompt_cache_hit_tokens": 23936,
+    "prompt_cache_miss_tokens": 525
+  }
+}

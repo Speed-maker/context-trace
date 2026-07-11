@@ -1,0 +1,28 @@
+{
+  "id": "16da8b43-945b-4315-949b-959178e8f7e2",
+  "object": "chat.completion",
+  "created": 1780577666,
+  "model": "deepseek-v4-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "---\n\n### ✈️ 周一早10点 萧山机场\n\n**最稳妥：7:00 出发**\n\n---\n\n### ⏰ 时间拆解\n\n| 步骤 | 时间 | 说明 |\n|---|---|---|\n| 酒店→机场 | ~45-60分钟 | 打车走机场高速，不堵车35分钟，早高峰多预15-25分钟 |\n| 到机场/办票 | ~10分钟 | 周一人少，值机托运快 |\n| 安检 | ~15-25分钟 | 萧山T3一般15分钟过，留余量 |\n| 走到登机口 | ~10分钟 | 走到远的登机口要一段路 |\n| **总计** | **约1.5小时** | |\n\n**7:00出发 → 8:00前到机场 → 从容值机安检 → 9:30上飞机** ✅\n\n---\n\n### ⚠️ 注意事项\n\n- **周一早高峰**（7:30-8:30）市区略堵，拖到7:30后出发风险大\n- 萧山机场建议走 **机场高速**最稳，别图省绕城\n- 如果住湖滨/龙翔桥一带，打车到萧山约¥100-120\n- 可以提前 **网上值机+选座**（航旅纵横），到机场直接自助托运更快\n\n**总结：7点出发，9点到机场，稳如老狗。**"
+      },
+      "finish_reason": "stop",
+      "logprobs": null
+    }
+  ],
+  "system_fingerprint": "fp_8b330d02d0_prod0820_fp8_kvcache_20260402",
+  "usage": {
+    "prompt_tokens": 29891,
+    "completion_tokens": 312,
+    "total_tokens": 30203,
+    "prompt_tokens_details": {
+      "cached_tokens": 29312
+    },
+    "prompt_cache_hit_tokens": 29312,
+    "prompt_cache_miss_tokens": 579
+  }
+}

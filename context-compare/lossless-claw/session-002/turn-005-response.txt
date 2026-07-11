@@ -1,0 +1,28 @@
+{
+  "id": "5878b4c5-e9a3-4a0a-8bd3-a40b59310e29",
+  "object": "chat.completion",
+  "created": 1780577478,
+  "model": "deepseek-v4-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "**需要提前预约。**\n\n灵隐寺实行 **分时段预约制**，不预约现场基本买不到票，尤其是周末。\n\n---\n\n### 🎫 预约方式\n\n**用微信/支付宝搜「杭州灵隐寺」或「杭州寺院参观预约平台」**\n\n操作步骤：\n1. 选择日期（6月13日）和时段（建议选 7:00-9:00 早场）\n2. 填写姓名+身份证号\n3. 免费预约（进寺还要单独买香花券）\n\n### 💰 门票结构（两段式）\n\n| 项目 | 价格 |\n|------|------|\n| 飞来峰景区（必须先进这个） | ¥45 |\n| 灵隐寺香花券（进寺再买） | ¥30 |\n| **合计** | **¥75/人** |\n\n先买飞来峰的门票（美团/携程/现场都行），进去后再买寺票。**飞猪/携程上有联票**¥70-75，省一道排队。\n\n### ⏰ 时间建议\n- 周末人多，**建议订最早场（7:00-8:00）**，9点以后人山人海\n- 灵隐寺开门时间：06:30 - 18:00\n\n---\n\n总结：**现在就约上**，周六早场7点，到了再买飞来峰门票就行。"
+      },
+      "finish_reason": "stop",
+      "logprobs": null
+    }
+  ],
+  "system_fingerprint": "fp_8b330d02d0_prod0820_fp8_kvcache_20260402",
+  "usage": {
+    "prompt_tokens": 24035,
+    "completion_tokens": 296,
+    "total_tokens": 24331,
+    "prompt_tokens_details": {
+      "cached_tokens": 23552
+    },
+    "prompt_cache_hit_tokens": 23552,
+    "prompt_cache_miss_tokens": 483
+  }
+}

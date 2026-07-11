@@ -20,8 +20,25 @@ def _as_text(content) -> str:
                 text = item.get("text")
                 if isinstance(text, str):
                     parts.append(text)
+                elif item.get("type") == "text" and isinstance(item.get("content"), str):
+                    parts.append(item["content"])
+                else:
+                    parts.append(json.dumps(item, ensure_ascii=False, indent=2))
+            else:
+                parts.append(json.dumps(item, ensure_ascii=False, indent=2))
         return "\n".join(part for part in parts if part)
-    return json.dumps(content, ensure_ascii=False)
+    return json.dumps(content, ensure_ascii=False, indent=2)
+
+
+def _message_display_text(message: dict) -> str:
+    text = _as_text(message.get("content"))
+    extra = {key: value for key, value in message.items() if key not in {"role", "content"}}
+    if not extra:
+        return text
+    extra_text = json.dumps(extra, ensure_ascii=False, indent=2)
+    if text:
+        return f"{text}\n\n{extra_text}"
+    return extra_text
 
 
 def _preview(text: str, limit: int = 80) -> str:
@@ -45,7 +62,7 @@ def extract_turn_summary(path: Path) -> TurnSummary:
     message_summaries: list[MessageSummary] = []
     for index, message in enumerate(messages):
         role = str(message.get("role", "unknown"))
-        text = _as_text(message.get("content"))
+        text = _message_display_text(message)
         if not system_text and role == "system":
             system_text = text
         message_summaries.append(
